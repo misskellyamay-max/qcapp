@@ -84,7 +84,7 @@ export default function Dashboard() {
   const [searchApplied, setSearchApplied] = useState<string>("");
 
   // Sorting
-  const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'orderNumber', direction: null });
+  const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'timeInQCMinutes', direction: 'desc' });
 
   const assignees = useMemo(() => {
     const list = Array.from(new Set(items.map(i => i.assignee).filter(Boolean))) as string[];
