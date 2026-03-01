@@ -177,27 +177,27 @@ export default function Dashboard() {
     switch (status) {
       case 'pending': return (
         <div className="flex items-center gap-2 bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-slate-200/50 shadow-sm">
-          <Clock className="w-3 h-3" /> WAITING
+          <Clock className="w-3 h-3" /> Waiting
         </div>
       );
       case 'in_progress': return (
         <div className="flex items-center gap-2 bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-indigo-100 shadow-sm shadow-indigo-100/50">
-          <PlayCircle className="w-3 h-3 fill-current opacity-80" /> IN REVIEW
+          <PlayCircle className="w-3 h-3 fill-current opacity-80" /> In review
         </div>
       );
       case 'approved': return (
         <div className="flex items-center gap-2 bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-emerald-100 shadow-sm shadow-emerald-100/50">
-          <CheckCircle2 className="w-3 h-3 fill-current opacity-80" /> PASSED
+          <CheckCircle2 className="w-3 h-3 fill-current opacity-80" /> Passed
         </div>
       );
       case 'rejected': return (
         <div className="flex items-center gap-2 bg-rose-50 text-rose-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-rose-100 shadow-sm shadow-rose-100/50">
-          <XCircle className="w-3 h-3 fill-current opacity-80" /> FAILED
+          <XCircle className="w-3 h-3 fill-current opacity-80" /> Failed
         </div>
       );
       case 'on_hold': return (
         <div className="flex items-center gap-2 bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-amber-100 shadow-sm shadow-amber-100/50">
-          <PauseCircle className="w-3 h-3 fill-current opacity-80" /> ON HOLD
+          <PauseCircle className="w-3 h-3 fill-current opacity-80" /> On hold
         </div>
       );
     }
@@ -515,39 +515,39 @@ export default function Dashboard() {
                   />
                 </TableHead>
                 <TableHead 
-                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white uppercase"
+                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
                   onClick={() => handleSort('orderNumber')}
                 >
                   <div className="flex items-center">Order ref <SortIcon columnKey="orderNumber" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-xs font-bold tracking-widest text-white/80 text-center cursor-pointer group/head transition-colors hover:text-white uppercase"
+                  className="text-xs font-bold tracking-widest text-white/80 text-center cursor-pointer group/head transition-colors hover:text-white"
                   onClick={() => handleSort('isVIP')}
                 >
                   <div className="flex items-center justify-center">VIP <SortIcon columnKey="isVIP" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white uppercase"
+                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
                   onClick={() => handleSort('productName')}
                 >
                   <div className="flex items-center">Product <SortIcon columnKey="productName" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white uppercase"
+                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
                   onClick={() => handleSort('totalValue')}
                 >
                   <div className="flex items-center">Value <SortIcon columnKey="totalValue" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white uppercase"
+                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
                   onClick={() => handleSort('timeInQCMinutes')}
                 >
                   <div className="flex items-center">Wait time <SortIcon columnKey="timeInQCMinutes" /></div>
                 </TableHead>
-                <TableHead className="text-xs font-bold tracking-widest text-white/80 uppercase">Status</TableHead>
-                <TableHead className="text-xs font-bold tracking-widest text-white/80 uppercase">Notes</TableHead>
-                <TableHead className="text-xs font-bold tracking-widest text-white/80 uppercase">Assignee</TableHead>
-                <TableHead className="text-right pr-10 text-xs font-bold tracking-widest text-white/80 uppercase">Control</TableHead>
+                <TableHead className="text-xs font-bold tracking-widest text-white/80">Status</TableHead>
+                <TableHead className="text-xs font-bold tracking-widest text-white/80">Notes</TableHead>
+                <TableHead className="text-xs font-bold tracking-widest text-white/80">Assignee</TableHead>
+                <TableHead className="text-right pr-10 text-xs font-bold tracking-widest text-white/80">Control</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -577,7 +577,7 @@ export default function Dashboard() {
                         <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> VIP
                       </div>
                     ) : (
-                      <span className="text-[10px] font-bold text-slate-300 tracking-widest uppercase">Standard</span>
+                      <span className="text-[10px] font-bold text-slate-300 tracking-widest">Standard</span>
                     )}
                   </TableCell>
                   <TableCell>
@@ -594,7 +594,7 @@ export default function Dashboard() {
                   <TableCell>
                       <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full w-fit font-bold text-[10px] ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
                         <Clock className="w-3.5 h-3.5 stroke-[2.5px]" />
-                        {formatTime(item.timeInQCMinutes).toUpperCase()}
+                        {formatTime(item.timeInQCMinutes)}
                       </div>
                   </TableCell>
                   <TableCell>
