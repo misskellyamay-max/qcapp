@@ -54,6 +54,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 
 import zimmerPdf from "@/assets/images/zimmer-pdf-layout.png";
+import illustratorMockup from "@/assets/images/illustrator-mockup.png";
 
 const currentUser = "Current User"; // Mock logged in user
 
@@ -430,21 +431,41 @@ export default function Dashboard() {
                   </div>
 
                   {illustratorSuccess && (
-                    <div className="fixed inset-0 z-[100] flex items-center justify-center pointer-events-none px-6">
-                      <div className="bg-slate-900/90 backdrop-blur-xl border border-white/10 p-8 rounded-[2.5rem] shadow-2xl flex flex-col items-center gap-6 animate-in zoom-in-95 fade-in duration-300 max-w-sm text-center">
-                        <div className="w-20 h-20 bg-orange-500 rounded-3xl flex items-center justify-center shadow-2xl shadow-orange-500/20">
-                          <svg viewBox="0 0 24 24" className="w-12 h-12 fill-white" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 0L24 24H0L12 0Z" />
-                          </svg>
+                    <div className="fixed inset-0 z-[200] bg-black animate-in fade-in duration-500 flex flex-col font-sans">
+                      <div className="bg-[#262626] px-4 py-2 flex justify-between items-center border-b border-black">
+                        <div className="flex items-center gap-4">
+                           <div className="w-6 h-6 bg-orange-500 rounded flex items-center justify-center">
+                             <svg viewBox="0 0 24 24" className="w-4 h-4 fill-white" xmlns="http://www.w3.org/2000/svg">
+                               <path d="M12 0L24 24H0L12 0Z" />
+                             </svg>
+                           </div>
+                           <span className="text-[10px] font-medium text-slate-300 uppercase tracking-widest">Adobe Illustrator 2024 — Artwork123.pdf [CMYK/Preview]</span>
                         </div>
-                        <div className="space-y-2">
-                          <h3 className="text-xl font-black text-white tracking-tight">Handoff Complete</h3>
-                          <p className="text-slate-400 text-sm font-medium leading-relaxed">
-                            Artwork123.pdf has been successfully opened in <span className="text-white font-bold">Adobe Illustrator</span>
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-2 bg-emerald-500/20 text-emerald-400 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-emerald-500/30">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> Background Sync Active
+                        <Button 
+                          variant="ghost" 
+                          onClick={() => setIllustratorSuccess(false)}
+                          className="h-8 px-4 bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold uppercase rounded-md transition-all shadow-lg active:scale-95"
+                        >
+                          Exit Illustrator
+                        </Button>
+                      </div>
+                      <div className="flex-1 bg-[#1a1a1a] relative overflow-hidden flex items-center justify-center p-4">
+                        <img 
+                          src={illustratorMockup} 
+                          alt="Illustrator Interface" 
+                          className="w-full h-full object-contain rounded shadow-2xl"
+                        />
+                        {/* Status bar mock */}
+                        <div className="absolute bottom-0 left-0 right-0 h-6 bg-[#262626] border-t border-black flex items-center px-4 justify-between">
+                          <div className="flex items-center gap-4">
+                            <span className="text-[9px] text-slate-500 font-bold uppercase tracking-tighter">66.67% Zoom</span>
+                            <span className="text-[9px] text-slate-500 font-bold uppercase tracking-tighter">Selection Tool Active</span>
+                          </div>
+                          <div className="flex items-center gap-4">
+                            <span className="text-[9px] text-emerald-500 font-black uppercase tracking-widest flex items-center gap-1">
+                              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Linked to MOO Backstage
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
