@@ -311,8 +311,8 @@ export default function Dashboard() {
               </Button>
               <div className="h-6 w-px bg-slate-200 mx-2" />
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white">
-                  <PlayCircle className="w-5 h-5 fill-current opacity-90" />
+                <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#008258] shadow-md shadow-emerald-50 border border-emerald-50">
+                  <CheckCircle2 className="w-5 h-5 fill-current opacity-90" />
                 </div>
                 <h1 className="text-md font-bold tracking-tight text-slate-900">Print QC</h1>
               </div>
@@ -593,12 +593,12 @@ export default function Dashboard() {
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-50">
         <div className="container mx-auto px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
-              <PlayCircle className="w-6 h-6 fill-current opacity-90" />
+            <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-[#008258] shadow-lg shadow-emerald-100 border border-emerald-50">
+              <CheckCircle2 className="w-6 h-6 fill-current opacity-90" />
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-slate-900 leading-none">Print QC</h1>
-              <span className="text-xs font-bold text-indigo-600 tracking-widest">Studio pro</span>
+              <span className="text-xs font-bold text-[#008258] tracking-widest">Studio pro</span>
             </div>
           </div>
           <div className="flex items-center gap-6">
