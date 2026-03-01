@@ -25,6 +25,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { 
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { mockWorkItems, WorkItem, QCStatus, ProductType } from "@/lib/mock-data";
 import { 
   Clock, 
@@ -596,20 +601,49 @@ export default function Dashboard() {
                   </TableCell>
                   <TableCell>
                     {item.notes.length > 0 ? (
-                      <div className="flex items-center gap-1.5">
-                        <div className="flex -space-x-2">
-                          {item.notes.slice(0, 3).map((_, i) => (
-                            <div key={i} className="w-6 h-6 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center shadow-sm">
-                              <FileText className="w-3 h-3 text-indigo-500" />
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <div 
+                            className="flex items-center gap-1.5 cursor-help group/notes transition-opacity hover:opacity-80"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <div className="flex -space-x-2">
+                              {item.notes.slice(0, 3).map((_, i) => (
+                                <div key={i} className="w-6 h-6 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center shadow-sm group-hover/notes:border-indigo-100 transition-colors">
+                                  <FileText className="w-3 h-3 text-indigo-500" />
+                                </div>
+                              ))}
                             </div>
-                          ))}
-                        </div>
-                        {item.notes.length > 0 && (
-                          <span className="text-[10px] font-bold text-slate-400 tabular-nums">
-                            {item.notes.length}
-                          </span>
-                        )}
-                      </div>
+                            <span className="text-[10px] font-bold text-slate-400 tabular-nums group-hover/notes:text-indigo-600 transition-colors">
+                              {item.notes.length}
+                            </span>
+                          </div>
+                        </PopoverTrigger>
+                        <PopoverContent 
+                          className="w-80 p-0 rounded-2xl border-slate-200 shadow-2xl overflow-hidden" 
+                          side="top"
+                          align="start"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <div className="bg-slate-50 px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Recent logs</span>
+                            <Badge variant="secondary" className="bg-white text-slate-600 text-[9px] font-bold">{item.notes.length} total</Badge>
+                          </div>
+                          <div className="max-h-[300px] overflow-y-auto p-2 space-y-1">
+                            {item.notes.map((note) => (
+                              <div key={note.id} className="p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-[10px] font-black text-slate-900">{note.author}</span>
+                                  <span className="text-[9px] font-bold text-slate-400">
+                                    {new Date(note.timestamp).toLocaleDateString()}
+                                  </span>
+                                </div>
+                                <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">{note.text}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </PopoverContent>
+                      </Popover>
                     ) : (
                       <div className="w-6 h-6 rounded-full border-2 border-dashed border-slate-100 flex items-center justify-center">
                         <div className="w-1 h-1 rounded-full bg-slate-200" />
