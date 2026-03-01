@@ -430,13 +430,11 @@ export default function Dashboard() {
                     </div>
                     {selectedItem.assignee === currentUser && !showNoteInput && (
                       <Button 
-                        variant="ghost" 
-                        size="sm" 
                         onClick={() => setShowNoteInput(true)}
-                        className="h-8 px-3 text-[10px] font-bold uppercase tracking-widest text-[#008258] hover:text-[#006b48] hover:bg-emerald-50 rounded-lg flex items-center gap-1.5 transition-all"
+                        className="h-8 px-4 bg-[#008258] hover:bg-[#006b48] text-white text-[10px] font-bold uppercase tracking-widest rounded-lg shadow-md shadow-emerald-100/50 transition-all active:scale-95 flex items-center gap-1.5"
                       >
                         <UserPlus className="w-3.5 h-3.5" />
-                        Add Note
+                        Add note
                       </Button>
                     )}
                   </div>
