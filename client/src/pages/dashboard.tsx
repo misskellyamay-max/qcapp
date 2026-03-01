@@ -739,7 +739,7 @@ export default function Dashboard() {
               {sortedAndFilteredItems.map((item) => (
                 <TableRow 
                   key={item.id} 
-                  className={`group transition-all duration-300 h-20 border-b-2 border-slate-400 border-dashed [border-image:repeating-linear-gradient(to_right,#94a3b8,#94a3b8_4px,transparent_4px,transparent_12px)_1] ${selectedIds.has(item.id) ? 'bg-indigo-50/40' : 'hover:bg-slate-50/80'}`}
+                  className={`group transition-all duration-300 h-20 border-b-2 border-slate-400 border-dotted [border-image:repeating-linear-gradient(to_right,#94a3b8,#94a3b8_2px,transparent_2px,transparent_8px)_1] ${selectedIds.has(item.id) ? 'bg-indigo-50/40' : 'hover:bg-slate-50/80'}`}
                   onClick={() => setSelectedItem(item)}
                 >
                   <TableCell className="text-center" onClick={(e) => e.stopPropagation()}>
