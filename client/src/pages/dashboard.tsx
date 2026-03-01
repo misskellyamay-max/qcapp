@@ -332,8 +332,9 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="bg-white rounded-[2rem] border border-slate-200 shadow-2xl shadow-slate-200/50 overflow-hidden">
-          <Table>
+        <div className="bg-white rounded-[2rem] border border-slate-200 shadow-2xl shadow-slate-200/50 overflow-hidden overflow-x-auto">
+          <div className="min-w-[1000px]">
+            <Table className="table-fixed w-full">
             <TableHeader className="bg-slate-50/50 border-b border-slate-100">
               <TableRow className="hover:bg-transparent border-none h-14">
                 <TableHead className="w-[80px] text-center">
@@ -344,38 +345,49 @@ export default function Dashboard() {
                   />
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  className="relative text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600 border-r border-slate-100 last:border-r-0 min-w-[120px]"
                   onClick={() => handleSort('orderNumber')}
                 >
-                  <div className="flex items-center">Order ref <SortIcon columnKey="orderNumber" /></div>
+                  <div className="flex items-center whitespace-normal break-words py-2 pr-4">Order ref <SortIcon columnKey="orderNumber" /></div>
+                  <div className="absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-indigo-400/30 transition-colors border-r border-slate-200/50" />
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-slate-400 text-center cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  className="relative text-[11px] font-bold tracking-widest text-slate-400 text-center cursor-pointer group/head transition-colors hover:text-indigo-600 border-r border-slate-100 last:border-r-0 min-w-[80px]"
                   onClick={() => handleSort('isVIP')}
                 >
-                  <div className="flex items-center justify-center">Vip <SortIcon columnKey="isVIP" /></div>
+                  <div className="flex items-center justify-center whitespace-normal break-words py-2 px-4">Vip <SortIcon columnKey="isVIP" /></div>
+                  <div className="absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-indigo-400/30 transition-colors border-r border-slate-200/50" />
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  className="relative text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600 border-r border-slate-100 last:border-r-0 min-w-[150px]"
                   onClick={() => handleSort('productName')}
                 >
-                  <div className="flex items-center">Product <SortIcon columnKey="productName" /></div>
+                  <div className="flex items-center whitespace-normal break-words py-2 pr-4">Product <SortIcon columnKey="productName" /></div>
+                  <div className="absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-indigo-400/30 transition-colors border-r border-slate-200/50" />
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  className="relative text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600 border-r border-slate-100 last:border-r-0 min-w-[100px]"
                   onClick={() => handleSort('totalValue')}
                 >
-                  <div className="flex items-center">Value <SortIcon columnKey="totalValue" /></div>
+                  <div className="flex items-center whitespace-normal break-words py-2 pr-4">Value <SortIcon columnKey="totalValue" /></div>
+                  <div className="absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-indigo-400/30 transition-colors border-r border-slate-200/50" />
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  className="relative text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600 border-r border-slate-100 last:border-r-0 min-w-[120px]"
                   onClick={() => handleSort('timeInQCMinutes')}
                 >
-                  <div className="flex items-center">Wait time <SortIcon columnKey="timeInQCMinutes" /></div>
+                  <div className="flex items-center whitespace-normal break-words py-2 pr-4">Wait time <SortIcon columnKey="timeInQCMinutes" /></div>
+                  <div className="absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-indigo-400/30 transition-colors border-r border-slate-200/50" />
                 </TableHead>
-                <TableHead className="text-[11px] font-bold tracking-widest text-slate-400">Status</TableHead>
-                <TableHead className="text-[11px] font-bold tracking-widest text-slate-400">Assignee</TableHead>
-                <TableHead className="text-right pr-10 text-[11px] font-bold tracking-widest text-slate-400">Control</TableHead>
+                <TableHead className="relative text-[11px] font-bold tracking-widest text-slate-400 border-r border-slate-100 last:border-r-0 min-w-[140px]">
+                  <div className="py-2 pr-4">Status</div>
+                  <div className="absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-indigo-400/30 transition-colors border-r border-slate-200/50" />
+                </TableHead>
+                <TableHead className="relative text-[11px] font-bold tracking-widest text-slate-400 border-r border-slate-100 last:border-r-0 min-w-[140px]">
+                  <div className="py-2 pr-4">Assignee</div>
+                  <div className="absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-indigo-400/30 transition-colors border-r border-slate-200/50" />
+                </TableHead>
+                <TableHead className="text-right pr-10 text-[11px] font-bold tracking-widest text-slate-400 min-w-[140px]">Control</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -385,21 +397,21 @@ export default function Dashboard() {
                   className={`group transition-all duration-300 border-b border-slate-50 h-20 ${selectedIds.has(item.id) ? 'bg-indigo-50/40' : 'hover:bg-slate-50/80'}`}
                   onClick={() => setSelectedItem(item)}
                 >
-                  <TableCell className="text-center" onClick={(e) => e.stopPropagation()}>
+                  <TableCell className="text-center border-r border-slate-50 last:border-r-0" onClick={(e) => e.stopPropagation()}>
                     <Checkbox 
                       checked={selectedIds.has(item.id)}
                       onCheckedChange={() => toggleSelect(item.id)}
                       className="rounded-md border-slate-300 data-[state=checked]:bg-indigo-600 data-[state=checked]:border-indigo-600"
                     />
                   </TableCell>
-                  <TableCell>
-                    <div className="flex flex-col">
+                  <TableCell className="border-r border-slate-50 last:border-r-0">
+                    <div className="flex flex-col whitespace-normal break-words overflow-hidden">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{formatOrderNumber(item.orderNumber)}</span>
+                        <span className="font-mono font-bold text-slate-900 group-hover:text-indigo-600 transition-colors truncate">{formatOrderNumber(item.orderNumber)}</span>
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="text-center">
+                  <TableCell className="text-center border-r border-slate-50 last:border-r-0">
                     {item.isVIP ? (
                       <div className="bg-amber-50 text-amber-600 px-2 py-1 rounded-lg text-[10px] font-black tracking-tighter inline-flex items-center shadow-sm shadow-amber-100/50 border border-amber-100/50">
                         <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Vip
@@ -408,37 +420,39 @@ export default function Dashboard() {
                       <span className="text-[10px] font-bold text-slate-300 tracking-widest">Standard</span>
                     )}
                   </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center">
+                  <TableCell className="border-r border-slate-50 last:border-r-0">
+                    <div className="flex items-center gap-3 whitespace-normal break-words overflow-hidden">
+                      <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
                         <FileText className="w-5 h-5 text-slate-400" />
                       </div>
-                      <span className="font-bold text-slate-700 capitalize">{item.productName.replace('_', ' ')}</span>
+                      <span className="font-bold text-slate-700 capitalize truncate">{item.productName.replace('_', ' ')}</span>
                     </div>
                   </TableCell>
-                  <TableCell>
-                    <span className="font-mono text-slate-600">{formatCurrency(item.totalValue)}</span>
+                  <TableCell className="border-r border-slate-50 last:border-r-0">
+                    <span className="font-mono text-slate-600 whitespace-nowrap">{formatCurrency(item.totalValue)}</span>
                   </TableCell>
-                  <TableCell>
-                    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full w-fit font-bold text-xs ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
+                  <TableCell className="border-r border-slate-50 last:border-r-0">
+                    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full w-fit font-bold text-xs shrink-0 ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
                       <Clock className="w-3.5 h-3.5 stroke-[2.5px]" />
                       {formatTime(item.timeInQCMinutes)}
                     </div>
                   </TableCell>
-                  <TableCell>
-                    {getStatusBadge(item.status)}
+                  <TableCell className="border-r border-slate-50 last:border-r-0">
+                    <div className="whitespace-normal">
+                      {getStatusBadge(item.status)}
+                    </div>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="border-r border-slate-50 last:border-r-0">
                     {item.assignee ? (
-                      <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center text-[10px] font-bold text-indigo-600">
+                      <div className="flex items-center gap-2 whitespace-normal">
+                        <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center text-[10px] font-bold text-indigo-600 shrink-0">
                           {item.assignee.charAt(0)}
                         </div>
                         <span className="text-sm font-bold text-slate-700">{item.assignee}</span>
                       </div>
                     ) : (
                       <div className="flex items-center gap-2 text-slate-300">
-                        <div className="w-6 h-6 rounded-full border-2 border-dashed border-slate-200" />
+                        <div className="w-6 h-6 rounded-full border-2 border-dashed border-slate-200 shrink-0" />
                         <span className="text-xs font-bold tracking-wider italic">Waiting</span>
                       </div>
                     )}
@@ -460,7 +474,9 @@ export default function Dashboard() {
               ))}
             </TableBody>
           </Table>
-          {sortedAndFilteredItems.length === 0 && (
+          </div>
+        </div>
+        {sortedAndFilteredItems.length === 0 && (
             <div className="py-24 text-center">
               <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
                 <FilterX className="w-10 h-10 text-slate-200" />
