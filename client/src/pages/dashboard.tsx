@@ -315,7 +315,7 @@ export default function Dashboard() {
                 <div className="w-8 h-8 rounded-lg bg-[#008258] flex items-center justify-center text-white shadow-md shadow-emerald-50">
                   <Check className="w-4 h-4 stroke-[4px]" />
                 </div>
-                <h1 className="text-md font-bold tracking-tight text-slate-900">Print QC</h1>
+                <h1 className="text-md font-bold tracking-tight text-slate-900">MOO Backstage</h1>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -598,7 +598,7 @@ export default function Dashboard() {
               <Check className="w-6 h-6 stroke-[4px]" />
             </div>
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-slate-900 leading-none">Print QC</h1>
+              <h1 className="text-lg font-bold tracking-tight text-slate-900 leading-none">MOO Backstage</h1>
               <span className="text-xs font-bold text-[#008258] tracking-widest">Studio pro</span>
             </div>
           </div>
