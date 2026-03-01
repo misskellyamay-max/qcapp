@@ -407,6 +407,24 @@ export default function Dashboard() {
                     </Button>
                   </div>
 
+                  {/* Detected Issues Section */}
+                  <div className="bg-rose-50/50 border border-rose-100 rounded-2xl p-5 space-y-3">
+                    <div className="flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 text-rose-500" />
+                      <h4 className="text-[10px] font-black uppercase tracking-[0.15em] text-rose-700">Detected issues</h4>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div className="flex items-start gap-2 bg-white/60 p-3 rounded-xl border border-rose-100/50">
+                        <div className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0" />
+                        <span className="text-xs font-bold text-slate-700">Low resolution elements detected in background layer</span>
+                      </div>
+                      <div className="flex items-start gap-2 bg-white/60 p-3 rounded-xl border border-rose-100/50">
+                        <div className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0" />
+                        <span className="text-xs font-bold text-slate-700">File does not contain required 3mm bleed margin</span>
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="aspect-[4/3] bg-slate-200 rounded-2xl overflow-hidden relative border border-slate-200 group">
                     <div className="absolute inset-0 flex items-center justify-center bg-slate-100">
                       <FileText className="w-12 h-12 text-slate-300" />
