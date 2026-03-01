@@ -295,6 +295,7 @@ export default function Dashboard() {
                   />
                 </TableHead>
                 <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Order Ref</TableHead>
+                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400 text-center">VIP</TableHead>
                 <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Product</TableHead>
                 <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Value</TableHead>
                 <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Wait Time</TableHead>
@@ -321,14 +322,18 @@ export default function Dashboard() {
                     <div className="flex flex-col">
                       <div className="flex items-center gap-2">
                         <span className="font-mono font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{item.orderNumber}</span>
-                        {item.isVIP && (
-                          <div className="bg-amber-50 text-amber-600 px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter flex items-center">
-                            <Crown className="w-3 h-3 mr-0.5 fill-current" /> VIP
-                          </div>
-                        )}
                       </div>
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Reference ID: {item.id}</span>
                     </div>
+                  </TableCell>
+                  <TableCell className="text-center">
+                    {item.isVIP ? (
+                      <div className="bg-amber-50 text-amber-600 px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-tighter inline-flex items-center shadow-sm shadow-amber-100/50 border border-amber-100/50">
+                        <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> VIP
+                      </div>
+                    ) : (
+                      <span className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">Standard</span>
+                    )}
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-3">
