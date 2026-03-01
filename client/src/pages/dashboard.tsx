@@ -418,25 +418,60 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                {selectedItem.assignee === currentUser && (
-                  <div className="pt-8 border-t border-slate-50 space-y-3">
-                    <Textarea 
-                      placeholder="Log detailed QC findings or issues here..." 
-                      value={newNote}
-                      onChange={(e) => setNewNote(e.target.value)}
-                      className="rounded-2xl bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-indigo-600 min-h-[120px] p-4 font-medium text-slate-700 text-sm"
-                    />
-                    <div className="flex justify-end">
-                      <Button 
-                        onClick={handleAddNote} 
-                        disabled={!newNote.trim()}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl px-6 h-10 text-xs font-bold shadow-md shadow-indigo-100 transition-all active:scale-95"
-                      >
-                        Submit Log Entry
-                      </Button>
-                    </div>
+                {/* Notes History Section */}
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
+                      QC Documentation <span className="bg-slate-100 text-slate-600 w-4 h-4 flex items-center justify-center rounded-full text-[10px]">{selectedItem.notes.length}</span>
+                    </h3>
                   </div>
-                )}
+                  
+                  <div className="space-y-4">
+                    {selectedItem.notes.map(note => (
+                      <div key={note.id} className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden group">
+                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#008258] opacity-20 group-hover:opacity-100 transition-opacity" />
+                        <div className="flex justify-between items-start mb-2">
+                          <div className="flex items-center gap-2">
+                            <div className="w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-600">
+                              {note.author.charAt(0)}
+                            </div>
+                            <span className="text-xs font-black text-slate-900">{note.author}</span>
+                          </div>
+                          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
+                            {new Date(note.timestamp).toLocaleDateString()} • {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          </span>
+                        </div>
+                        <p className="text-slate-600 text-sm leading-relaxed font-medium pl-8">{note.text}</p>
+                      </div>
+                    ))}
+                    {selectedItem.notes.length === 0 && (
+                      <div className="py-8 flex flex-col items-center justify-center border-2 border-dashed border-slate-100 rounded-3xl text-slate-300">
+                        <FileText className="w-6 h-6 mb-2 opacity-20" />
+                        <span className="text-[10px] font-bold uppercase tracking-widest opacity-50">No documentation entries yet</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {selectedItem.assignee === currentUser && (
+                    <div className="pt-4 border-t border-slate-50 space-y-3">
+                      <Textarea 
+                        placeholder="Log detailed QC findings or issues here..." 
+                        value={newNote}
+                        onChange={(e) => setNewNote(e.target.value)}
+                        className="rounded-2xl bg-white border border-slate-200 focus-visible:ring-2 focus-visible:ring-[#008258] min-h-[100px] p-4 font-medium text-slate-700 text-sm shadow-sm"
+                      />
+                      <div className="flex justify-end">
+                        <Button 
+                          onClick={handleAddNote} 
+                          disabled={!newNote.trim()}
+                          className="bg-[#008258] hover:bg-[#006b48] text-white rounded-xl px-6 h-10 text-xs font-bold shadow-md shadow-emerald-100 transition-all active:scale-95"
+                        >
+                          Submit Log Entry
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
 
               <div className="space-y-6">
