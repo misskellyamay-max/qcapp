@@ -50,6 +50,8 @@ import {
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
+import zimmerBrochure from "@/assets/images/zimmer-brochure.png";
+
 const currentUser = "Current User"; // Mock logged in user
 
 type SortConfig = {
@@ -397,7 +399,7 @@ export default function Dashboard() {
                       <FileText className="w-12 h-12 text-slate-300" />
                     </div>
                     <img 
-                      src={`https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=2071&auto=format&fit=crop`} 
+                      src={zimmerBrochure} 
                       alt="Artwork Preview" 
                       className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
                     />
