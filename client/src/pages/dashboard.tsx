@@ -414,7 +414,7 @@ export default function Dashboard() {
                     </div>
                   </TableCell>
                   <TableCell>
-                    <span className="font-mono font-bold text-slate-900">{formatCurrency(item.totalValue)}</span>
+                    <span className="font-mono text-slate-600">{formatCurrency(item.totalValue)}</span>
                   </TableCell>
                   <TableCell>
                     <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full w-fit font-bold text-xs ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
