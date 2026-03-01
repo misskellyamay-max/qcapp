@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { 
   Table, 
   TableBody, 
@@ -36,7 +37,8 @@ import {
   DollarSign, 
   Crown,
   PlayCircle,
-  FilterX
+  FilterX,
+  UserPlus
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -47,6 +49,9 @@ export default function Dashboard() {
   const [selectedItem, setSelectedItem] = useState<WorkItem | null>(null);
   const [newNote, setNewNote] = useState("");
   
+  // Selection
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+
   // Filters
   const [productFilter, setProductFilter] = useState<string>("all");
   const [assigneeFilter, setAssigneeFilter] = useState<string>("all");
@@ -68,6 +73,33 @@ export default function Dashboard() {
   const resetFilters = () => {
     setProductFilter("all");
     setAssigneeFilter("all");
+  };
+
+  const toggleSelectAll = () => {
+    if (selectedIds.size === filteredItems.length) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(filteredItems.map(i => i.id)));
+    }
+  };
+
+  const toggleSelect = (id: string) => {
+    const next = new Set(selectedIds);
+    if (next.has(id)) {
+      next.delete(id);
+    } else {
+      next.add(id);
+    }
+    setSelectedIds(next);
+  };
+
+  const handleBulkAssign = () => {
+    setItems(items.map(item => 
+      selectedIds.has(item.id) 
+        ? { ...item, assignee: currentUser, status: item.status === 'pending' ? 'in_progress' : item.status } 
+        : item
+    ));
+    setSelectedIds(new Set());
   };
 
   const formatCurrency = (value: number) => {
@@ -155,9 +187,25 @@ export default function Dashboard() {
 
       <main className="container mx-auto px-6 py-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight mb-1">Queue</h2>
-            <p className="text-muted-foreground">Manage and process quality control items.</p>
+          <div className="flex items-center gap-4">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight mb-1">Queue</h2>
+              <p className="text-muted-foreground">Manage and process quality control items.</p>
+            </div>
+            {selectedIds.size > 0 && (
+              <div className="flex items-center gap-2 animate-in fade-in slide-in-from-left-2 duration-300">
+                <Badge variant="secondary" className="font-mono">{selectedIds.size} selected</Badge>
+                <Button 
+                  size="sm" 
+                  onClick={handleBulkAssign}
+                  className="bg-primary text-primary-foreground shadow-sm"
+                  data-testid="btn-bulk-assign"
+                >
+                  <UserPlus className="w-4 h-4 mr-2" />
+                  Take ownership
+                </Button>
+              </div>
+            )}
           </div>
           
           <div className="flex flex-wrap items-center gap-3">
@@ -211,6 +259,13 @@ export default function Dashboard() {
           <Table>
             <TableHeader className="bg-muted/50">
               <TableRow className="hover:bg-transparent">
+                <TableHead className="w-[50px]">
+                  <Checkbox 
+                    checked={filteredItems.length > 0 && selectedIds.size === filteredItems.length}
+                    onCheckedChange={toggleSelectAll}
+                    aria-label="Select all"
+                  />
+                </TableHead>
                 <TableHead className="font-mono text-xs font-semibold">ORDER ID</TableHead>
                 <TableHead className="font-mono text-xs font-semibold">PRODUCT</TableHead>
                 <TableHead className="font-mono text-xs font-semibold">VALUE</TableHead>
@@ -224,10 +279,17 @@ export default function Dashboard() {
               {filteredItems.map((item) => (
                 <TableRow 
                   key={item.id} 
-                  className="cursor-pointer hover:bg-muted/30 transition-colors"
+                  className={`cursor-pointer transition-colors ${selectedIds.has(item.id) ? 'bg-primary/5 hover:bg-primary/10' : 'hover:bg-muted/30'}`}
                   onClick={() => setSelectedItem(item)}
                   data-testid={`row-item-${item.id}`}
                 >
+                  <TableCell onClick={(e) => e.stopPropagation()}>
+                    <Checkbox 
+                      checked={selectedIds.has(item.id)}
+                      onCheckedChange={() => toggleSelect(item.id)}
+                      aria-label={`Select ${item.orderNumber}`}
+                    />
+                  </TableCell>
                   <TableCell className="font-mono font-medium">
                     <div className="flex items-center gap-2">
                       {item.isVIP && <Crown className="w-4 h-4 text-yellow-500" />}
