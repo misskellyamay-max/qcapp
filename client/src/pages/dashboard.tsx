@@ -288,7 +288,7 @@ export default function Dashboard() {
                 <div className="flex items-center gap-3 text-slate-400 font-bold text-xs uppercase tracking-[0.2em]">
                   <Clock className="w-4 h-4" /> Time in QC: {formatTime(selectedItem.timeInQCMinutes)}
                 </div>
-                <h2 className="text-6xl font-black font-mono tracking-tighter text-slate-900 leading-none">
+                <h2 className="text-6xl font-black tracking-tighter text-slate-900 leading-none">
                   {formatOrderNumber(selectedItem.orderNumber)}
                 </h2>
                 <div className="text-2xl text-slate-500 font-bold capitalize flex items-center gap-3">
@@ -299,7 +299,7 @@ export default function Dashboard() {
               <div className="flex gap-4">
                 <div className="bg-slate-50 p-6 rounded-3xl border border-slate-100 min-w-[200px]">
                   <div className="text-xs font-black text-slate-400 mb-2 uppercase tracking-widest">Total Valuation</div>
-                  <div className="text-3xl font-black text-slate-900 font-mono">
+                  <div className="text-3xl font-black text-slate-900">
                     {formatCurrency(selectedItem.totalValue)}
                   </div>
                 </div>
@@ -567,7 +567,7 @@ export default function Dashboard() {
                   <TableCell>
                     <div className="flex flex-col">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-xs text-slate-900 group-hover:text-indigo-600 transition-colors">{formatOrderNumber(item.orderNumber)}</span>
+                        <span className="font-bold text-xs text-slate-900 group-hover:text-indigo-600 transition-colors">{formatOrderNumber(item.orderNumber)}</span>
                       </div>
                     </div>
                   </TableCell>
@@ -589,7 +589,7 @@ export default function Dashboard() {
                     </div>
                   </TableCell>
                   <TableCell>
-                    <span className="font-mono text-xs text-slate-600">{formatCurrency(item.totalValue)}</span>
+                    <span className="text-xs text-slate-600">{formatCurrency(item.totalValue)}</span>
                   </TableCell>
                   <TableCell>
                     <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full w-fit font-bold text-xs ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
