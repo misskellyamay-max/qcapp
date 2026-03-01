@@ -84,7 +84,7 @@ export default function Dashboard() {
   const [searchApplied, setSearchApplied] = useState<string>("");
 
   // Sorting
-  const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'timeInQCMinutes', direction: 'desc' });
+  const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'orderNumber', direction: null });
 
   const assignees = useMemo(() => {
     const list = Array.from(new Set(items.map(i => i.assignee).filter(Boolean))) as string[];
@@ -174,7 +174,7 @@ export default function Dashboard() {
     setSearchQuery("");
     setSearchApplied("");
     setSearchError(false);
-    setSortConfig({ key: 'timeInQCMinutes', direction: 'desc' });
+    setSortConfig({ key: 'orderNumber', direction: null });
   };
 
   const toggleSelectAll = () => {
@@ -404,28 +404,19 @@ export default function Dashboard() {
                       </div>
                     </div>
                     
-                    <div className="flex items-center gap-3">
-                      <Button 
-                        variant="outline" 
-                        className="rounded-xl border-slate-200 hover:border-[#008258] hover:text-[#008258] font-bold text-xs h-10 px-4 flex items-center gap-2 transition-all active:scale-95"
-                        onClick={() => {}}
-                      >
-                        <ArrowUpDown className="w-4 h-4 rotate-180" /> Replace artwork
-                      </Button>
-                      
-                      <Button 
-                        variant="outline" 
-                        className={`rounded-xl border-slate-200 font-bold text-xs h-10 px-4 flex items-center gap-2 transition-all active:scale-95 ${isOpeningIllustrator ? 'bg-orange-50 border-orange-200 text-orange-600' : 'hover:border-indigo-600 hover:text-indigo-600'}`}
-                        onClick={() => {
-                          setIsOpeningIllustrator(true);
-                          setTimeout(() => {
-                            setIsOpeningIllustrator(false);
-                            setIllustratorSuccess(true);
-                            setTimeout(() => setIllustratorSuccess(false), 3000);
-                          }, 1800);
-                        }}
-                        disabled={isOpeningIllustrator}
-                      >
+                    <Button 
+                      variant="outline" 
+                      className={`rounded-xl border-slate-200 font-bold text-xs h-10 px-4 flex items-center gap-2 transition-all active:scale-95 ${isOpeningIllustrator ? 'bg-orange-50 border-orange-200 text-orange-600' : 'hover:border-indigo-600 hover:text-indigo-600'}`}
+                      onClick={() => {
+                        setIsOpeningIllustrator(true);
+                        setTimeout(() => {
+                          setIsOpeningIllustrator(false);
+                          setIllustratorSuccess(true);
+                          setTimeout(() => setIllustratorSuccess(false), 3000);
+                        }, 1800);
+                      }}
+                      disabled={isOpeningIllustrator}
+                    >
                       {isOpeningIllustrator ? (
                         <>
                           <Loader2 className="w-4 h-4 animate-spin" />
@@ -621,33 +612,25 @@ export default function Dashboard() {
                     )}
                   </div>
 
-                  {/* Final Decision Bar */}
-                  <div className="mt-12 pt-8 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div className="flex flex-col">
-                      <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">Final Decision</h4>
-                      <p className="text-xs text-slate-500 font-medium">Select a status to conclude this review</p>
+                  {selectedItem.assignee === currentUser && (
+                    <div className="pt-4 border-t border-slate-50 space-y-3">
+                      <Textarea 
+                        placeholder="Log detailed QC findings or issues here..." 
+                        value={newNote}
+                        onChange={(e) => setNewNote(e.target.value)}
+                        className="rounded-2xl bg-white border border-slate-200 focus-visible:ring-2 focus-visible:ring-[#008258] min-h-[100px] p-4 font-medium text-slate-700 text-sm shadow-sm"
+                      />
+                      <div className="flex justify-end">
+                        <Button 
+                          onClick={handleAddNote} 
+                          disabled={!newNote.trim()}
+                          className="bg-[#008258] hover:bg-[#006b48] text-white rounded-xl px-6 h-10 text-xs font-bold shadow-md shadow-emerald-100 transition-all active:scale-95"
+                        >
+                          Submit Log Entry
+                        </Button>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Button 
-                        onClick={() => handleUpdateStatus('on_hold')}
-                        className="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 h-12 px-6 rounded-2xl font-bold text-xs flex items-center gap-2 transition-all active:scale-95"
-                      >
-                        <PauseCircle className="w-4 h-4" /> On Hold
-                      </Button>
-                      <Button 
-                        onClick={() => handleUpdateStatus('rejected')}
-                        className="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 h-12 px-6 rounded-2xl font-bold text-xs flex items-center gap-2 transition-all active:scale-95"
-                      >
-                        <XCircle className="w-4 h-4" /> Reject
-                      </Button>
-                      <Button 
-                        onClick={() => handleUpdateStatus('approved')}
-                        className="bg-[#008258] hover:bg-[#006b48] text-white h-12 px-8 rounded-2xl font-bold text-xs flex items-center gap-2 transition-all active:scale-95 shadow-lg shadow-emerald-100"
-                      >
-                        <CheckCircle2 className="w-4 h-4" /> Approve
-                      </Button>
-                    </div>
-                  </div>
+                  )}
                 </div>
               </div>
 
