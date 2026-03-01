@@ -50,7 +50,7 @@ import {
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
-import zimmerBrochure from "@/assets/images/zimmer-brochure.png";
+import zimmerPdf from "@/assets/images/zimmer-pdf-layout.png";
 
 const currentUser = "Current User"; // Mock logged in user
 
@@ -399,9 +399,9 @@ export default function Dashboard() {
                       <FileText className="w-12 h-12 text-slate-300" />
                     </div>
                     <img 
-                      src={zimmerBrochure} 
+                      src={zimmerPdf} 
                       alt="Artwork Preview" 
-                      className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+                      className="w-full h-full object-contain bg-slate-100 p-8 opacity-90 group-hover:opacity-100 transition-opacity"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent pointer-events-none" />
                     <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center text-white">
