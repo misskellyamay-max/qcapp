@@ -286,6 +286,16 @@ export default function Dashboard() {
     setShowNoteInput(false);
   };
 
+  const handleDeleteNote = (noteId: string) => {
+    if (!selectedItem) return;
+    const updated = {
+      ...selectedItem,
+      notes: selectedItem.notes.filter(n => n.id !== noteId)
+    };
+    setSelectedItem(updated);
+    setItems(items.map(item => item.id === selectedItem.id ? updated : item));
+  };
+
   if (selectedItem) {
     return (
       <div className="min-h-screen bg-white font-sans animate-in fade-in duration-500">
@@ -496,9 +506,19 @@ export default function Dashboard() {
                             </div>
                             <span className="text-xs font-black text-slate-900">{note.author}</span>
                           </div>
-                          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
-                            {new Date(note.timestamp).toLocaleDateString()} • {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          </span>
+                          <div className="flex items-center gap-3">
+                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
+                              {new Date(note.timestamp).toLocaleDateString()} • {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            </span>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleDeleteNote(note.id)}
+                              className="h-6 w-6 p-0 rounded-md text-slate-300 hover:text-rose-500 hover:bg-rose-50 transition-colors"
+                            >
+                              <XCircle className="w-3.5 h-3.5" />
+                            </Button>
+                          </div>
                         </div>
                         <p className="text-slate-600 text-sm leading-relaxed font-medium pl-8">{note.text}</p>
                       </div>
