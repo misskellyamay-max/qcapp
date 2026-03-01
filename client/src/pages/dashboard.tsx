@@ -428,7 +428,7 @@ export default function Dashboard() {
                         Notes <span className="bg-slate-100 text-slate-600 w-4 h-4 flex items-center justify-center rounded-full text-[10px]">{selectedItem.notes.length}</span>
                       </h3>
                     </div>
-                    {selectedItem.assignee === currentUser && !showNoteInput && (
+                    {!showNoteInput && (
                       <Button 
                         onClick={() => setShowNoteInput(true)}
                         className="h-8 px-4 bg-[#008258] hover:bg-[#006b48] text-white text-[10px] font-bold uppercase tracking-widest rounded-lg shadow-md shadow-emerald-100/50 transition-all active:scale-95 flex items-center gap-1.5"
