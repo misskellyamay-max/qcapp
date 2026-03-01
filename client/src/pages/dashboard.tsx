@@ -113,8 +113,8 @@ export default function Dashboard() {
       return <ArrowUpDown className="w-3 h-3 ml-1.5 opacity-30 group-hover/head:opacity-100 transition-opacity" />;
     }
     return sortConfig.direction === 'asc' 
-      ? <ChevronUp className="w-3 h-3 ml-1.5 text-indigo-600" />
-      : <ChevronDown className="w-3 h-3 ml-1.5 text-indigo-600" />;
+      ? <ChevronUp className="w-3 h-3 ml-1.5 text-emerald-400" />
+      : <ChevronDown className="w-3 h-3 ml-1.5 text-emerald-400" />;
   };
 
   const resetFilters = () => {
@@ -334,48 +334,48 @@ export default function Dashboard() {
 
         <div className="bg-white rounded-[2rem] border border-slate-200 shadow-2xl shadow-slate-200/50 overflow-hidden">
           <Table>
-            <TableHeader className="bg-slate-50/50 border-b border-slate-100">
+            <TableHeader className="bg-[#122e1e] border-b border-emerald-900/20">
               <TableRow className="hover:bg-transparent border-none h-14">
                 <TableHead className="w-[80px] text-center">
                   <Checkbox 
                     checked={sortedAndFilteredItems.length > 0 && selectedIds.size === sortedAndFilteredItems.length}
                     onCheckedChange={toggleSelectAll}
-                    className="rounded-md border-slate-300 data-[state=checked]:bg-indigo-600 data-[state=checked]:border-indigo-600"
+                    className="rounded-md border-emerald-800 data-[state=checked]:bg-emerald-500 data-[state=checked]:border-emerald-500 bg-white/10"
                   />
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  className="text-[11px] font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
                   onClick={() => handleSort('orderNumber')}
                 >
                   <div className="flex items-center">Order ref <SortIcon columnKey="orderNumber" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-slate-400 text-center cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  className="text-[11px] font-bold tracking-widest text-white/80 text-center cursor-pointer group/head transition-colors hover:text-white"
                   onClick={() => handleSort('isVIP')}
                 >
                   <div className="flex items-center justify-center">VIP <SortIcon columnKey="isVIP" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  className="text-[11px] font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
                   onClick={() => handleSort('productName')}
                 >
                   <div className="flex items-center">Product <SortIcon columnKey="productName" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  className="text-[11px] font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
                   onClick={() => handleSort('totalValue')}
                 >
                   <div className="flex items-center">Value <SortIcon columnKey="totalValue" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  className="text-[11px] font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
                   onClick={() => handleSort('timeInQCMinutes')}
                 >
                   <div className="flex items-center">Wait time <SortIcon columnKey="timeInQCMinutes" /></div>
                 </TableHead>
-                <TableHead className="text-[11px] font-bold tracking-widest text-slate-400">Status</TableHead>
-                <TableHead className="text-[11px] font-bold tracking-widest text-slate-400">Assignee</TableHead>
-                <TableHead className="text-right pr-10 text-[11px] font-bold tracking-widest text-slate-400">Control</TableHead>
+                <TableHead className="text-[11px] font-bold tracking-widest text-white/80">Status</TableHead>
+                <TableHead className="text-[11px] font-bold tracking-widest text-white/80">Assignee</TableHead>
+                <TableHead className="text-right pr-10 text-[11px] font-bold tracking-widest text-white/80">Control</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
