@@ -355,7 +355,7 @@ export default function Dashboard() {
                   className="relative text-[11px] font-bold tracking-widest text-slate-400 text-center cursor-pointer group/head transition-colors hover:text-indigo-600 border-r border-slate-100 last:border-r-0 min-w-[80px]"
                   onClick={() => handleSort('isVIP')}
                 >
-                  <div className="flex items-center justify-center whitespace-normal break-words py-2 px-4">Vip <SortIcon columnKey="isVIP" /></div>
+                  <div className="flex items-center justify-center whitespace-normal break-words py-2 px-4">VIP <SortIcon columnKey="isVIP" /></div>
                   <div className="absolute right-0 top-0 h-full w-1 cursor-col-resize hover:bg-indigo-400/30 transition-colors border-r border-slate-200/50" />
                 </TableHead>
                 <TableHead 
@@ -414,7 +414,7 @@ export default function Dashboard() {
                   <TableCell className="text-center border-r border-slate-50 last:border-r-0">
                     {item.isVIP ? (
                       <div className="bg-amber-50 text-amber-600 px-2 py-1 rounded-lg text-[10px] font-black tracking-tighter inline-flex items-center shadow-sm shadow-amber-100/50 border border-amber-100/50">
-                        <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Vip
+                        <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> VIP
                       </div>
                     ) : (
                       <span className="text-[10px] font-bold text-slate-300 tracking-widest">Standard</span>
@@ -499,7 +499,7 @@ export default function Dashboard() {
                     <div className="flex items-center gap-2">
                       {selectedItem.isVIP && (
                         <div className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-[10px] font-black tracking-wider flex items-center">
-                          <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Priority vip
+                          <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Priority VIP
                         </div>
                       )}
                       {getStatusBadge(selectedItem.status)}
