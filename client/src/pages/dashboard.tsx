@@ -80,6 +80,10 @@ export default function Dashboard() {
     return list;
   }, [items]);
 
+  const formatOrderNumber = (num: string) => {
+    return `M-${num.padStart(7, '0')}`;
+  };
+
   const sortedAndFilteredItems = useMemo(() => {
     let result = items.filter(item => {
       const matchProduct = productFilter === "all" || item.productName === productFilter;
@@ -152,6 +156,8 @@ export default function Dashboard() {
   const resetFilters = () => {
     setProductFilter("all");
     setAssigneeFilter("all");
+    setSearchQuery("");
+    setSearchError(false);
     setSortConfig({ key: 'orderNumber', direction: null });
   };
 
@@ -267,10 +273,6 @@ export default function Dashboard() {
     setSelectedItem(updated);
     setItems(items.map(item => item.id === selectedItem.id ? updated : item));
     setNewNote("");
-  };
-
-  const formatOrderNumber = (num: string) => {
-    return `M-${num.padStart(7, '0')}`;
   };
 
   if (selectedItem) {
@@ -538,7 +540,7 @@ export default function Dashboard() {
               </Select>
             </div>
 
-            {(productFilter !== "all" || assigneeFilter !== "all") && (
+            {(productFilter !== "all" || assigneeFilter !== "all" || searchQuery) && (
               <Button 
                 variant="ghost" 
                 size="sm" 
