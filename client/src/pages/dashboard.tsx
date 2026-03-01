@@ -88,11 +88,12 @@ export default function Dashboard() {
 
     if (sortConfig.direction) {
       result.sort((a, b) => {
-        const aValue = a[sortConfig.key];
-        const bValue = b[sortConfig.key];
+        let aValue = a[sortConfig.key];
+        let bValue = b[sortConfig.key];
 
-        if (aValue === null || aValue === undefined) return 1;
-        if (bValue === null || bValue === undefined) return -1;
+        // Handle null/undefined values for strings or numbers
+        if (aValue === null || aValue === undefined) aValue = '';
+        if (bValue === null || bValue === undefined) bValue = '';
 
         if (aValue < bValue) {
           return sortConfig.direction === 'asc' ? -1 : 1;
@@ -546,7 +547,12 @@ export default function Dashboard() {
                 </TableHead>
                 <TableHead className="text-xs font-bold tracking-widest text-white/80">Status</TableHead>
                 <TableHead className="text-xs font-bold tracking-widest text-white/80">Notes</TableHead>
-                <TableHead className="text-xs font-bold tracking-widest text-white/80">Assignee</TableHead>
+                <TableHead 
+                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
+                  onClick={() => handleSort('assignee')}
+                >
+                  <div className="flex items-center">Assignee <SortIcon columnKey="assignee" /></div>
+                </TableHead>
                 <TableHead className="text-right pr-10 text-xs font-bold tracking-widest text-white/80">Control</TableHead>
               </TableRow>
             </TableHeader>
