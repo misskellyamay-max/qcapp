@@ -460,7 +460,7 @@ export default function Dashboard() {
               ))}
             </TableBody>
           </Table>
-          {filteredItems.length === 0 && (
+          {sortedAndFilteredItems.length === 0 && (
             <div className="py-24 text-center">
               <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
                 <FilterX className="w-10 h-10 text-slate-200" />
