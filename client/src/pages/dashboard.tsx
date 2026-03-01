@@ -47,7 +47,8 @@ import {
   ArrowUpDown,
   ChevronUp,
   ChevronDown,
-  Check
+  Check,
+  ChevronLeft
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -306,9 +307,10 @@ export default function Dashboard() {
               <Button 
                 variant="ghost" 
                 onClick={() => setSelectedItem(null)}
-                className="rounded-xl hover:bg-slate-100 p-2"
+                className="group flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-all"
               >
-                <ArrowUpDown className="w-5 h-5 rotate-90" />
+                <ChevronLeft className="w-5 h-5 transition-transform group-hover:-translate-x-0.5" />
+                <span className="text-xs font-bold uppercase tracking-widest">Back to queue</span>
               </Button>
               <div className="h-6 w-px bg-slate-200 mx-2" />
               <div className="flex items-center gap-3">
