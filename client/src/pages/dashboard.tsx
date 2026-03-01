@@ -804,31 +804,43 @@ export default function Dashboard() {
 
                           {hoveredItemId === item.id && (
                             <div 
-                              className="absolute bottom-full right-0 mb-2 z-[100] w-80 rounded-2xl border border-slate-200 shadow-2xl overflow-hidden bg-white animate-in fade-in zoom-in-95 duration-200 origin-bottom-right"
+                              className="absolute bottom-full right-0 mb-3 z-[100] w-80 rounded-[2rem] border border-slate-200 shadow-2xl overflow-hidden bg-white animate-in fade-in zoom-in-95 duration-200 origin-bottom-right"
                               onClick={(e) => e.stopPropagation()}
                             >
-                          <div className="bg-[#008258] px-4 py-3 border-b border-[#006b48] flex items-center justify-between shadow-sm">
-                            <span className="text-[10px] font-black uppercase tracking-widest text-white">Latest Notes</span>
-                            <Badge variant="secondary" className="bg-white/20 text-white border-white/20 text-[10px] font-bold">{item.notes.length} total</Badge>
-                          </div>
-                          <div className="max-h-[300px] overflow-y-auto p-2 space-y-2 bg-white">
-                            {item.notes.map((note) => (
-                              <div key={note.id} className="p-3 rounded-xl bg-slate-50 border border-slate-100 shadow-sm transition-all hover:border-[#008258]/30">
-                                <div className="flex justify-between items-center mb-1.5">
-                                  <span className="text-[10px] font-black text-slate-900 flex items-center gap-1.5">
-                                    <div className="w-4 h-4 rounded-full bg-[#008258] flex items-center justify-center text-[8px] text-white font-bold">
-                                      {note.author.charAt(0)}
-                                    </div>
-                                    {note.author}
-                                  </span>
-                                  <span className="text-[9px] font-bold text-slate-400">
-                                    {new Date(note.timestamp).toLocaleDateString()}
-                                  </span>
+                              <div className="bg-[#122e1e] px-5 py-4 flex items-center justify-between border-b border-[#0a1a11]">
+                                <div className="flex flex-col">
+                                  <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-400/80 mb-0.5">Order Notes</span>
+                                  <span className="text-xs font-bold text-white">{formatOrderNumber(item.orderNumber)}</span>
                                 </div>
-                                <p className="text-[11px] text-slate-600 leading-relaxed font-medium">"{note.text}"</p>
+                                <div className="bg-emerald-900/50 px-2.5 py-1 rounded-lg border border-emerald-800/50">
+                                  <span className="text-[10px] font-black text-emerald-400">{item.notes.length}</span>
+                                </div>
                               </div>
-                            ))}
-                          </div>
+                              <div className="max-h-[400px] overflow-y-auto p-3 space-y-3 bg-slate-50/50">
+                                {[...item.notes].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()).map((note) => (
+                                  <div key={note.id} className="group/note p-4 rounded-2xl bg-white border border-slate-100 shadow-sm transition-all hover:border-emerald-200 hover:shadow-md">
+                                    <div className="flex justify-between items-start mb-2">
+                                      <div className="flex items-center gap-2">
+                                        <div className="w-6 h-6 rounded-lg bg-emerald-50 flex items-center justify-center text-[10px] font-black text-[#008258] border border-emerald-100">
+                                          {note.author.charAt(0)}
+                                        </div>
+                                        <div className="flex flex-col">
+                                          <span className="text-[10px] font-black text-slate-900 uppercase tracking-tight">{note.author}</span>
+                                          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-tighter">
+                                            {new Date(note.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} • {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                          </span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <p className="text-xs text-slate-600 leading-relaxed font-medium pl-0 border-l-2 border-slate-100 group-hover/note:border-emerald-200 transition-colors pl-3">
+                                      {note.text}
+                                    </p>
+                                  </div>
+                                ))}
+                              </div>
+                              <div className="bg-white px-5 py-3 border-t border-slate-100 text-center">
+                                <span className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.1em]">Newest entries shown first</span>
+                              </div>
                             </div>
                           )}
                         </div>
