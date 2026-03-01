@@ -416,53 +416,25 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-slate-50 pb-3">
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
-                      QC Documentation <span className="bg-slate-100 text-slate-600 w-4 h-4 flex items-center justify-center rounded-full text-[10px]">{selectedItem.notes.length}</span>
-                    </h3>
-                  </div>
-                  
-                  <div className="space-y-6">
-                    {selectedItem.notes.map(note => (
-                      <div key={note.id} className="relative pl-6 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-indigo-100 before:rounded-full">
-                        <div className="flex justify-between items-center mb-1">
-                          <span className="text-xs font-black text-slate-900">{note.author}</span>
-                          <span className="text-[10px] font-bold text-slate-400 uppercase">
-                            {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • {new Date(note.timestamp).toLocaleDateString()}
-                          </span>
-                        </div>
-                        <p className="text-slate-600 text-sm leading-relaxed font-medium">{note.text}</p>
-                      </div>
-                    ))}
-                    {selectedItem.notes.length === 0 && (
-                      <div className="py-12 flex flex-col items-center justify-center border-2 border-dashed border-slate-100 rounded-[2rem] text-slate-300">
-                        <FileText className="w-8 h-8 mb-2 opacity-20" />
-                        <span className="text-[10px] font-bold uppercase tracking-widest opacity-50">No Documentation Available</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {selectedItem.assignee === currentUser && (
-                    <div className="pt-8 border-t border-slate-50 space-y-3">
-                      <Textarea 
-                        placeholder="Log detailed QC findings or issues here..." 
-                        value={newNote}
-                        onChange={(e) => setNewNote(e.target.value)}
-                        className="rounded-2xl bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-indigo-600 min-h-[120px] p-4 font-medium text-slate-700 text-sm"
-                      />
-                      <div className="flex justify-end">
-                        <Button 
-                          onClick={handleAddNote} 
-                          disabled={!newNote.trim()}
-                          className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl px-6 h-10 text-xs font-bold shadow-md shadow-indigo-100 transition-all active:scale-95"
-                        >
-                          Submit Log Entry
-                        </Button>
-                      </div>
+                {selectedItem.assignee === currentUser && (
+                  <div className="pt-8 border-t border-slate-50 space-y-3">
+                    <Textarea 
+                      placeholder="Log detailed QC findings or issues here..." 
+                      value={newNote}
+                      onChange={(e) => setNewNote(e.target.value)}
+                      className="rounded-2xl bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-indigo-600 min-h-[120px] p-4 font-medium text-slate-700 text-sm"
+                    />
+                    <div className="flex justify-end">
+                      <Button 
+                        onClick={handleAddNote} 
+                        disabled={!newNote.trim()}
+                        className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl px-6 h-10 text-xs font-bold shadow-md shadow-indigo-100 transition-all active:scale-95"
+                      >
+                        Submit Log Entry
+                      </Button>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
 
               <div className="space-y-6">
