@@ -121,11 +121,31 @@ export default function Dashboard() {
 
   const getStatusBadge = (status: QCStatus) => {
     switch (status) {
-      case 'pending': return <Badge variant="secondary" className="font-mono text-xs">PENDING</Badge>;
-      case 'in_progress': return <Badge variant="default" className="bg-blue-500 hover:bg-blue-600 font-mono text-xs">IN PROGRESS</Badge>;
-      case 'approved': return <Badge variant="default" className="bg-green-500 hover:bg-green-600 font-mono text-xs">APPROVED</Badge>;
-      case 'rejected': return <Badge variant="destructive" className="font-mono text-xs">REJECTED</Badge>;
-      case 'on_hold': return <Badge variant="outline" className="text-orange-600 border-orange-500 font-mono text-xs">ON HOLD</Badge>;
+      case 'pending': return (
+        <div className="flex items-center gap-2 bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-slate-200/50 shadow-sm">
+          <Clock className="w-3 h-3" /> Waiting
+        </div>
+      );
+      case 'in_progress': return (
+        <div className="flex items-center gap-2 bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-indigo-100 shadow-sm shadow-indigo-100/50">
+          <PlayCircle className="w-3 h-3 fill-current opacity-80" /> In Review
+        </div>
+      );
+      case 'approved': return (
+        <div className="flex items-center gap-2 bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-emerald-100 shadow-sm shadow-emerald-100/50">
+          <CheckCircle2 className="w-3 h-3 fill-current opacity-80" /> Passed
+        </div>
+      );
+      case 'rejected': return (
+        <div className="flex items-center gap-2 bg-rose-50 text-rose-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-rose-100 shadow-sm shadow-rose-100/50">
+          <XCircle className="w-3 h-3 fill-current opacity-80" /> Failed
+        </div>
+      );
+      case 'on_hold': return (
+        <div className="flex items-center gap-2 bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-amber-100 shadow-sm shadow-amber-100/50">
+          <PauseCircle className="w-3 h-3 fill-current opacity-80" /> On Hold
+        </div>
+      );
     }
   };
 
@@ -170,309 +190,345 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
-      <header className="border-b border-border bg-card">
-        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center text-primary-foreground font-bold font-mono">
-              QC
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
+      <header className="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-50">
+        <div className="container mx-auto px-6 py-3 flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+              <PlayCircle className="w-6 h-6 fill-current opacity-90" />
             </div>
-            <h1 className="text-xl font-bold tracking-tight">PrintQC</h1>
+            <div>
+              <h1 className="text-lg font-bold tracking-tight text-slate-900 leading-none">PrintQC</h1>
+              <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">Studio Pro</span>
+            </div>
           </div>
-          <div className="flex items-center gap-4 text-sm font-medium text-muted-foreground">
-            <span className="flex items-center gap-2"><User className="w-4 h-4"/> {currentUser}</span>
+          <div className="flex items-center gap-6">
+            <div className="hidden sm:flex items-center gap-4 border-r border-slate-200 pr-6">
+              <div className="text-right">
+                <div className="text-xs font-bold text-slate-900">{currentUser}</div>
+                <div className="text-[10px] text-slate-500 font-medium">Senior Controller</div>
+              </div>
+              <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center">
+                <User className="w-4 h-4 text-slate-600" />
+              </div>
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="container mx-auto px-6 py-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div className="flex items-center gap-4">
+      <main className="container mx-auto px-6 py-10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+          <div className="flex items-center gap-6">
             <div>
-              <h2 className="text-3xl font-bold tracking-tight mb-1">Queue</h2>
-              <p className="text-muted-foreground">Manage and process quality control items.</p>
+              <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 mb-2">QC Queue</h2>
+              <p className="text-slate-500 font-medium">Monitoring <span className="text-slate-900 font-bold">{filteredItems.length}</span> active production orders</p>
             </div>
             {selectedIds.size > 0 && (
-              <div className="flex items-center gap-2 animate-in fade-in slide-in-from-left-2 duration-300">
-                <Badge variant="secondary" className="font-mono">{selectedIds.size} selected</Badge>
+              <div className="flex items-center gap-3 animate-in fade-in slide-in-from-left-4 duration-500">
+                <div className="h-8 w-px bg-slate-200 mx-2" />
                 <Button 
-                  size="sm" 
                   onClick={handleBulkAssign}
-                  className="bg-primary text-primary-foreground shadow-sm"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl shadow-indigo-100 px-6 h-11 rounded-xl transition-all active:scale-95"
                   data-testid="btn-bulk-assign"
                 >
-                  <UserPlus className="w-4 h-4 mr-2" />
-                  Take ownership
+                  <UserPlus className="w-4 h-4 mr-2 stroke-[2.5px]" />
+                  <span className="font-bold">Take Ownership ({selectedIds.size})</span>
                 </Button>
               </div>
             )}
           </div>
           
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-[10px] font-mono font-bold uppercase text-muted-foreground ml-1">Product Type</span>
-              <Select value={productFilter} onValueChange={setProductFilter}>
-                <SelectTrigger className="w-[160px] bg-card font-medium">
-                  <SelectValue placeholder="All Products" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Products</SelectItem>
-                  <SelectItem value="brochure">Brochures</SelectItem>
-                  <SelectItem value="waterbottle">Water Bottles</SelectItem>
-                  <SelectItem value="business_card">Business Cards</SelectItem>
-                  <SelectItem value="banner">Banners</SelectItem>
-                </SelectContent>
-              </Select>
+          <div className="flex flex-wrap items-center gap-4 p-2 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-3 px-3 border-r border-slate-100">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Filter By</span>
             </div>
+            <Select value={productFilter} onValueChange={setProductFilter}>
+              <SelectTrigger className="w-[180px] border-none bg-transparent shadow-none focus:ring-0 font-bold text-slate-700">
+                <SelectValue placeholder="All Products" />
+              </SelectTrigger>
+              <SelectContent className="rounded-xl border-slate-200">
+                <SelectItem value="all" className="font-medium">All Products</SelectItem>
+                <SelectItem value="brochure" className="font-medium">Brochures</SelectItem>
+                <SelectItem value="waterbottle" className="font-medium">Water Bottles</SelectItem>
+                <SelectItem value="business_card" className="font-medium">Business Cards</SelectItem>
+                <SelectItem value="banner" className="font-medium">Banners</SelectItem>
+              </SelectContent>
+            </Select>
 
-            <div className="flex flex-col gap-1.5">
-              <span className="text-[10px] font-mono font-bold uppercase text-muted-foreground ml-1">Assignee</span>
-              <Select value={assigneeFilter} onValueChange={setAssigneeFilter}>
-                <SelectTrigger className="w-[160px] bg-card font-medium">
-                  <SelectValue placeholder="All Assignees" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Assignees</SelectItem>
-                  <SelectItem value="unassigned">Unassigned</SelectItem>
-                  {assignees.map(a => (
-                    <SelectItem key={a} value={a}>{a}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+            <div className="w-px h-6 bg-slate-100" />
+
+            <Select value={assigneeFilter} onValueChange={setAssigneeFilter}>
+              <SelectTrigger className="w-[180px] border-none bg-transparent shadow-none focus:ring-0 font-bold text-slate-700">
+                <SelectValue placeholder="All Assignees" />
+              </SelectTrigger>
+              <SelectContent className="rounded-xl border-slate-200">
+                <SelectItem value="all" className="font-medium">All Assignees</SelectItem>
+                <SelectItem value="unassigned" className="font-medium">Unassigned</SelectItem>
+                {assignees.map(a => (
+                  <SelectItem key={a} value={a} className="font-medium">{a}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
             {(productFilter !== "all" || assigneeFilter !== "all") && (
               <Button 
                 variant="ghost" 
                 size="sm" 
                 onClick={resetFilters}
-                className="mt-5 h-9 text-muted-foreground hover:text-foreground"
+                className="h-8 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
               >
-                <FilterX className="w-4 h-4 mr-2" />
-                Clear
+                <FilterX className="w-4 h-4" />
               </Button>
             )}
           </div>
         </div>
 
-        <Card className="border-border shadow-sm rounded-xl overflow-hidden">
+        <div className="bg-white rounded-[2rem] border border-slate-200 shadow-2xl shadow-slate-200/50 overflow-hidden">
           <Table>
-            <TableHeader className="bg-muted/50">
-              <TableRow className="hover:bg-transparent">
-                <TableHead className="w-[50px]">
+            <TableHeader className="bg-slate-50/50 border-b border-slate-100">
+              <TableRow className="hover:bg-transparent border-none h-14">
+                <TableHead className="w-[80px] text-center">
                   <Checkbox 
                     checked={filteredItems.length > 0 && selectedIds.size === filteredItems.length}
                     onCheckedChange={toggleSelectAll}
-                    aria-label="Select all"
+                    className="rounded-md border-slate-300 data-[state=checked]:bg-indigo-600 data-[state=checked]:border-indigo-600"
                   />
                 </TableHead>
-                <TableHead className="font-mono text-xs font-semibold">ORDER ID</TableHead>
-                <TableHead className="font-mono text-xs font-semibold">PRODUCT</TableHead>
-                <TableHead className="font-mono text-xs font-semibold">VALUE</TableHead>
-                <TableHead className="font-mono text-xs font-semibold">TIME IN QC</TableHead>
-                <TableHead className="font-mono text-xs font-semibold">STATUS</TableHead>
-                <TableHead className="font-mono text-xs font-semibold">ASSIGNEE</TableHead>
-                <TableHead className="text-right font-mono text-xs font-semibold">ACTION</TableHead>
+                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Order Ref</TableHead>
+                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Product</TableHead>
+                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Value</TableHead>
+                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Wait Time</TableHead>
+                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Status</TableHead>
+                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Assignee</TableHead>
+                <TableHead className="text-right pr-10 text-[11px] font-bold uppercase tracking-widest text-slate-400">Control</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filteredItems.map((item) => (
                 <TableRow 
                   key={item.id} 
-                  className={`cursor-pointer transition-colors ${selectedIds.has(item.id) ? 'bg-primary/5 hover:bg-primary/10' : 'hover:bg-muted/30'}`}
+                  className={`group transition-all duration-300 border-b border-slate-50 h-20 ${selectedIds.has(item.id) ? 'bg-indigo-50/40' : 'hover:bg-slate-50/80'}`}
                   onClick={() => setSelectedItem(item)}
-                  data-testid={`row-item-${item.id}`}
                 >
-                  <TableCell onClick={(e) => e.stopPropagation()}>
+                  <TableCell className="text-center" onClick={(e) => e.stopPropagation()}>
                     <Checkbox 
                       checked={selectedIds.has(item.id)}
                       onCheckedChange={() => toggleSelect(item.id)}
-                      aria-label={`Select ${item.orderNumber}`}
+                      className="rounded-md border-slate-300 data-[state=checked]:bg-indigo-600 data-[state=checked]:border-indigo-600"
                     />
                   </TableCell>
-                  <TableCell className="font-mono font-medium">
-                    <div className="flex items-center gap-2">
-                      {item.isVIP && <Crown className="w-4 h-4 text-yellow-500" />}
-                      {item.orderNumber}
-                    </div>
-                  </TableCell>
-                  <TableCell className="capitalize">{item.productName.replace('_', ' ')}</TableCell>
-                  <TableCell className="font-mono text-muted-foreground">{formatCurrency(item.totalValue)}</TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-1.5 text-muted-foreground font-mono text-sm">
-                      <Clock className="w-3.5 h-3.5" />
-                      <span className={item.timeInQCMinutes > 120 ? "text-red-500 font-bold" : ""}>
-                        {formatTime(item.timeInQCMinutes)}
-                      </span>
+                    <div className="flex flex-col">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{item.orderNumber}</span>
+                        {item.isVIP && (
+                          <div className="bg-amber-50 text-amber-600 px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-tighter flex items-center">
+                            <Crown className="w-3 h-3 mr-0.5 fill-current" /> VIP
+                          </div>
+                        )}
+                      </div>
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Reference ID: {item.id}</span>
                     </div>
                   </TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-2">
-                      {getStatusIcon(item.status)}
-                      {getStatusBadge(item.status)}
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center">
+                        <FileText className="w-5 h-5 text-slate-400" />
+                      </div>
+                      <span className="font-bold text-slate-700 capitalize">{item.productName.replace('_', ' ')}</span>
                     </div>
+                  </TableCell>
+                  <TableCell>
+                    <span className="font-mono font-bold text-slate-900">{formatCurrency(item.totalValue)}</span>
+                  </TableCell>
+                  <TableCell>
+                    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full w-fit font-bold text-xs ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
+                      <Clock className="w-3.5 h-3.5 stroke-[2.5px]" />
+                      {formatTime(item.timeInQCMinutes)}
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    {getStatusBadge(item.status)}
                   </TableCell>
                   <TableCell>
                     {item.assignee ? (
-                      <span className="text-sm font-medium">{item.assignee}</span>
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center text-[10px] font-bold text-indigo-600">
+                          {item.assignee.charAt(0)}
+                        </div>
+                        <span className="text-sm font-bold text-slate-700">{item.assignee}</span>
+                      </div>
                     ) : (
-                      <span className="text-sm text-muted-foreground italic">Unassigned</span>
+                      <div className="flex items-center gap-2 text-slate-300">
+                        <div className="w-6 h-6 rounded-full border-2 border-dashed border-slate-200" />
+                        <span className="text-xs font-bold uppercase tracking-wider italic">Waiting</span>
+                      </div>
                     )}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right pr-8">
                     <Button 
                       variant="ghost" 
                       size="sm"
+                      className="rounded-xl font-bold text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700 px-4 transition-all"
                       onClick={(e) => {
                         e.stopPropagation();
                         setSelectedItem(item);
                       }}
-                      data-testid={`btn-open-${item.id}`}
                     >
-                      Open
+                      Process Order
                     </Button>
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        </Card>
+          {filteredItems.length === 0 && (
+            <div className="py-24 text-center">
+              <div className="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                <FilterX className="w-10 h-10 text-slate-200" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-2">No matching orders</h3>
+              <p className="text-slate-400 font-medium">Try adjusting your filters to find what you're looking for.</p>
+            </div>
+          )}
+        </div>
       </main>
 
       <Sheet open={!!selectedItem} onOpenChange={(open) => !open && setSelectedItem(null)}>
-        <SheetContent className="w-[400px] sm:w-[540px] border-l border-border p-0 flex flex-col h-full bg-background" data-testid="sheet-work-item">
+        <SheetContent className="w-[450px] sm:w-[600px] border-l border-slate-100 p-0 flex flex-col h-full bg-white shadow-2xl" data-testid="sheet-work-item">
           {selectedItem && (
             <>
-              <div className="p-6 border-b border-border bg-card">
-                <SheetHeader className="mb-4">
-                  <div className="flex items-center justify-between mb-2">
+              <div className="p-8 border-b border-slate-50 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50/30 rounded-full blur-3xl -mr-32 -mt-32" />
+                <SheetHeader className="relative z-10 space-y-6">
+                  <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      {selectedItem.isVIP && <Badge className="bg-yellow-500 hover:bg-yellow-600 font-mono text-xs"><Crown className="w-3 h-3 mr-1"/> VIP</Badge>}
+                      {selectedItem.isVIP && (
+                        <div className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center">
+                          <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Priority VIP
+                        </div>
+                      )}
                       {getStatusBadge(selectedItem.status)}
                     </div>
-                    <span className="font-mono text-muted-foreground text-sm flex items-center gap-1">
+                    <div className="flex items-center gap-2 text-slate-400 font-bold text-xs uppercase tracking-widest bg-slate-50 px-3 py-1 rounded-full">
                       <Clock className="w-3.5 h-3.5" /> {formatTime(selectedItem.timeInQCMinutes)}
-                    </span>
+                    </div>
                   </div>
-                  <SheetTitle className="text-2xl font-bold font-mono tracking-tight flex items-center gap-2">
-                    {selectedItem.orderNumber}
-                  </SheetTitle>
-                  <SheetDescription className="text-base text-foreground capitalize flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-muted-foreground"/> {selectedItem.productName.replace('_', ' ')}
-                  </SheetDescription>
+                  <div className="space-y-1">
+                    <SheetTitle className="text-4xl font-black font-mono tracking-tighter text-slate-900 leading-none">
+                      {selectedItem.orderNumber}
+                    </SheetTitle>
+                    <SheetDescription className="text-lg text-slate-500 font-bold capitalize flex items-center gap-2">
+                      <FileText className="w-5 h-5 opacity-50"/> {selectedItem.productName.replace('_', ' ')} Production
+                    </SheetDescription>
+                  </div>
                 </SheetHeader>
 
-                <div className="grid grid-cols-2 gap-4 mt-6">
-                  <div className="bg-muted/50 p-3 rounded-lg border border-border/50">
-                    <div className="text-xs font-mono text-muted-foreground mb-1 uppercase">Total Value</div>
-                    <div className="font-mono font-medium flex items-center gap-1">
-                      <DollarSign className="w-4 h-4 text-muted-foreground"/>
+                <div className="grid grid-cols-2 gap-4 mt-8 relative z-10">
+                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 group transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-100">
+                    <div className="text-[10px] font-black text-slate-400 mb-2 uppercase tracking-widest">Total Valuation</div>
+                    <div className="text-2xl font-black text-slate-900 font-mono">
                       {formatCurrency(selectedItem.totalValue)}
                     </div>
                   </div>
-                  <div className="bg-muted/50 p-3 rounded-lg border border-border/50">
-                    <div className="text-xs font-mono text-muted-foreground mb-1 uppercase">Assignee</div>
-                    <div className="font-medium text-sm flex items-center gap-1.5">
-                      <User className="w-4 h-4 text-muted-foreground"/>
-                      {selectedItem.assignee || "Unassigned"}
+                  <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 group transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-100">
+                    <div className="text-[10px] font-black text-slate-400 mb-2 uppercase tracking-widest">Active Assignee</div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-lg shadow-indigo-200">
+                        {(selectedItem.assignee || "?").charAt(0)}
+                      </div>
+                      <span className="font-bold text-slate-900 text-sm">{selectedItem.assignee || "Unassigned"}</span>
                     </div>
                   </div>
                 </div>
 
                 {!selectedItem.assignee && (
                   <Button 
-                    className="w-full mt-4 font-mono uppercase tracking-wide" 
+                    className="w-full mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-14 rounded-2xl shadow-xl shadow-indigo-100 transition-all active:scale-[0.98]" 
                     onClick={() => handleAssign(selectedItem.id)}
-                    data-testid="btn-assign-self"
                   >
-                    Assign to Me
+                    Take Exclusive Ownership
                   </Button>
                 )}
               </div>
 
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
-                
-                {/* Actions */}
-                {selectedItem.assignee === currentUser && selectedItem.status !== 'approved' && selectedItem.status !== 'rejected' && (
-                  <div className="space-y-3">
-                    <h3 className="text-sm font-mono font-semibold uppercase text-muted-foreground">Actions</h3>
-                    <div className="grid grid-cols-3 gap-2">
+              <div className="flex-1 overflow-y-auto p-8 space-y-10">
+                {selectedItem.assignee === currentUser && (
+                  <div className="space-y-4">
+                    <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">Decision Control</h3>
+                    <div className="grid grid-cols-3 gap-3">
                       <Button 
                         variant="outline" 
-                        className="bg-green-50 text-green-700 border-green-200 hover:bg-green-100 hover:text-green-800 dark:bg-green-950/30 dark:text-green-400 dark:border-green-900"
+                        className="h-20 rounded-2xl flex flex-col gap-2 font-bold text-xs bg-emerald-50 text-emerald-700 border-emerald-100 hover:bg-emerald-100 transition-all group"
                         onClick={() => handleUpdateStatus('approved')}
-                        data-testid="btn-action-approve"
                       >
-                        <CheckCircle2 className="w-4 h-4 mr-2" /> Approve
+                        <CheckCircle2 className="w-6 h-6 transition-transform group-hover:scale-110" /> Approve
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100 hover:text-orange-800 dark:bg-orange-950/30 dark:text-orange-400 dark:border-orange-900"
+                        className="h-20 rounded-2xl flex flex-col gap-2 font-bold text-xs bg-amber-50 text-amber-700 border-amber-100 hover:bg-amber-100 transition-all group"
                         onClick={() => handleUpdateStatus('on_hold')}
-                        data-testid="btn-action-hold"
                       >
-                        <PauseCircle className="w-4 h-4 mr-2" /> Hold
+                        <PauseCircle className="w-6 h-6 transition-transform group-hover:scale-110" /> On Hold
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="bg-red-50 text-red-700 border-red-200 hover:bg-red-100 hover:text-red-800 dark:bg-red-950/30 dark:text-red-400 dark:border-red-900"
+                        className="h-20 rounded-2xl flex flex-col gap-2 font-bold text-xs bg-rose-50 text-rose-700 border-rose-100 hover:bg-rose-100 transition-all group"
                         onClick={() => handleUpdateStatus('rejected')}
-                        data-testid="btn-action-reject"
                       >
-                        <XCircle className="w-4 h-4 mr-2" /> Reject
+                        <XCircle className="w-6 h-6 transition-transform group-hover:scale-110" /> Reject
                       </Button>
                     </div>
                   </div>
                 )}
 
-                {/* Notes */}
-                <div className="space-y-4">
-                  <h3 className="text-sm font-mono font-semibold uppercase text-muted-foreground flex items-center gap-2">
-                    Notes <Badge variant="secondary" className="ml-auto text-[10px] h-5">{selectedItem.notes.length}</Badge>
-                  </h3>
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between border-b border-slate-50 pb-4">
+                    <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
+                      QC Documentation <span className="bg-slate-100 text-slate-600 w-5 h-5 flex items-center justify-center rounded-full text-[10px]">{selectedItem.notes.length}</span>
+                    </h3>
+                  </div>
                   
-                  <div className="space-y-3">
+                  <div className="space-y-6">
                     {selectedItem.notes.map(note => (
-                      <div key={note.id} className="bg-muted/30 border border-border p-3 rounded-lg text-sm">
+                      <div key={note.id} className="relative pl-6 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-indigo-100 before:rounded-full">
                         <div className="flex justify-between items-center mb-2">
-                          <span className="font-medium text-foreground">{note.author}</span>
-                          <span className="font-mono text-xs text-muted-foreground">
-                            {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          <span className="text-xs font-black text-slate-900">{note.author}</span>
+                          <span className="text-[10px] font-bold text-slate-400 uppercase">
+                            {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • {new Date(note.timestamp).toLocaleDateString()}
                           </span>
                         </div>
-                        <p className="text-muted-foreground leading-relaxed">{note.text}</p>
+                        <p className="text-slate-600 text-sm leading-relaxed font-medium">{note.text}</p>
                       </div>
                     ))}
                     {selectedItem.notes.length === 0 && (
-                      <div className="text-center py-6 text-sm text-muted-foreground border border-dashed border-border rounded-lg">
-                        No notes added yet.
+                      <div className="py-12 flex flex-col items-center justify-center border-2 border-dashed border-slate-100 rounded-[2rem] text-slate-300">
+                        <FileText className="w-10 h-10 mb-4 opacity-20" />
+                        <span className="text-sm font-bold uppercase tracking-widest opacity-50">No Documentation</span>
                       </div>
                     )}
                   </div>
 
                   {selectedItem.assignee === currentUser && (
-                    <div className="pt-2 space-y-2">
+                    <div className="pt-6 border-t border-slate-50 space-y-4">
                       <Textarea 
-                        placeholder="Add a note..." 
+                        placeholder="Log detailed QC findings or issues here..." 
                         value={newNote}
                         onChange={(e) => setNewNote(e.target.value)}
-                        className="resize-none focus-visible:ring-1 focus-visible:ring-primary min-h-[80px]"
-                        data-testid="input-note"
+                        className="rounded-2xl bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-indigo-600 min-h-[120px] p-4 font-medium text-slate-700"
                       />
                       <div className="flex justify-end">
                         <Button 
-                          size="sm" 
                           onClick={handleAddNote} 
                           disabled={!newNote.trim()}
-                          data-testid="btn-add-note"
+                          className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl px-8 h-12 font-bold shadow-lg shadow-indigo-100 transition-all active:scale-95"
                         >
-                          Add Note
+                          Submit Log Entry
                         </Button>
                       </div>
                     </div>
                   )}
                 </div>
-
               </div>
             </>
           )}
