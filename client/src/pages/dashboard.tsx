@@ -267,9 +267,6 @@ export default function Dashboard() {
       <main className="container mx-auto px-6 py-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
           <div className="flex items-center gap-6">
-            <div>
-              <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 mb-2">QC Queue</h2>
-            </div>
             {selectedIds.size > 0 && (
               <div className="flex items-center gap-3 animate-in fade-in slide-in-from-left-4 duration-500">
                 <div className="h-8 w-px bg-slate-200 mx-2" />
