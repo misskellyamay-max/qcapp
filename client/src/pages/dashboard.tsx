@@ -382,7 +382,7 @@ export default function Dashboard() {
               {sortedAndFilteredItems.map((item) => (
                 <TableRow 
                   key={item.id} 
-                  className={`group transition-all duration-300 border-b border-slate-50 h-20 ${selectedIds.has(item.id) ? 'bg-indigo-50/40' : 'hover:bg-slate-50/80'}`}
+                  className={`group transition-all duration-300 border-b border-dotted border-slate-300 h-20 ${selectedIds.has(item.id) ? 'bg-indigo-50/40' : 'hover:bg-slate-50/80'}`}
                   onClick={() => setSelectedItem(item)}
                 >
                   <TableCell className="text-center" onClick={(e) => e.stopPropagation()}>
