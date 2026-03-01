@@ -422,7 +422,7 @@ export default function Dashboard() {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
-                      QC Documentation <span className="bg-slate-100 text-slate-600 w-4 h-4 flex items-center justify-center rounded-full text-[10px]">{selectedItem.notes.length}</span>
+                      Notes <span className="bg-slate-100 text-slate-600 w-4 h-4 flex items-center justify-center rounded-full text-[10px]">{selectedItem.notes.length}</span>
                     </h3>
                   </div>
                   

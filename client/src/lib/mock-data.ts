@@ -30,7 +30,20 @@ export const mockWorkItems: WorkItem[] = [
     timeInQCMinutes: 145,
     status: 'pending',
     assignee: null,
-    notes: []
+    notes: [
+      {
+        id: "n-101-1",
+        text: "Printer-ready PDF layout looks solid. CMYK values confirmed for emerald branding.",
+        author: "Sarah Chen",
+        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString()
+      },
+      {
+        id: "n-101-2",
+        text: "Crop marks and registration confirmed on the outer spread.",
+        author: "James Wilson",
+        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 1).toISOString()
+      }
+    ]
   },
   {
     id: "wi-102",
@@ -77,7 +90,14 @@ export const mockWorkItems: WorkItem[] = [
     timeInQCMinutes: 15,
     status: 'pending',
     assignee: null,
-    notes: []
+    notes: [
+      {
+        id: "n-104-1",
+        text: "Initial pre-flight check passed. High-res assets confirmed.",
+        author: "James Wilson",
+        timestamp: new Date(Date.now() - 1000 * 60 * 10).toISOString()
+      }
+    ]
   },
   {
     id: "wi-105",
