@@ -347,17 +347,17 @@ export default function Dashboard() {
                     <span className="font-bold text-slate-900 text-sm">{selectedItem.assignee || "Unassigned"}</span>
                   </div>
                 </div>
+                {!selectedItem.assignee && (
+                  <Button 
+                    className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-[74px] px-6 rounded-2xl shadow-md shadow-indigo-100 transition-all active:scale-[0.98] text-xs uppercase tracking-widest flex flex-col gap-1.5" 
+                    onClick={() => handleAssign(selectedItem.id)}
+                  >
+                    <UserPlus className="w-4 h-4" />
+                    Take ownership
+                  </Button>
+                )}
               </div>
             </div>
-
-            {!selectedItem.assignee && (
-              <Button 
-                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-10 rounded-xl shadow-md shadow-indigo-100 transition-all active:scale-[0.98] text-sm" 
-                onClick={() => handleAssign(selectedItem.id)}
-              >
-                Take ownership
-              </Button>
-            )}
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-8">
