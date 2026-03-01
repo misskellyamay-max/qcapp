@@ -345,7 +345,7 @@ export default function Dashboard() {
                 <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 min-w-[160px]">
                   <div className="text-[10px] font-black text-slate-400 mb-1 uppercase tracking-widest">Active Assignee</div>
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-[#008258] flex items-center justify-center text-xs font-bold text-white shadow-md shadow-emerald-100">
+                    <div className="w-8 h-8 rounded-lg bg-[#008258] flex items-center justify-center text-xs font-bold text-white shadow-md shadow-emerald-100">
                       {(selectedItem.assignee || "?").charAt(0)}
                     </div>
                     <span className="font-bold text-slate-900 text-sm">{selectedItem.assignee || "Unassigned"}</span>
@@ -777,10 +777,10 @@ export default function Dashboard() {
                     <span className="text-xs text-slate-600">{formatCurrency(item.totalValue)}</span>
                   </TableCell>
                   <TableCell>
-                      <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full w-fit font-bold text-[10px] ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
-                        <Clock className="w-3.5 h-3.5 stroke-[2.5px]" />
-                        {formatTime(item.timeInQCMinutes)}
-                      </div>
+                    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg w-fit font-bold text-[10px] ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
+                      <Clock className="w-3.5 h-3.5 stroke-[2.5px]" />
+                      {formatTime(item.timeInQCMinutes)}
+                    </div>
                   </TableCell>
                   <TableCell>
                     {getStatusBadge(item.status)}
