@@ -23,7 +23,7 @@ export interface WorkItem {
 export const mockWorkItems: WorkItem[] = [
   {
     id: "wi-101",
-    orderNumber: "ORD-7732-A",
+    orderNumber: "7732",
     productName: "brochure",
     totalValue: 2450.00,
     isVIP: true,
@@ -34,7 +34,7 @@ export const mockWorkItems: WorkItem[] = [
   },
   {
     id: "wi-102",
-    orderNumber: "ORD-7740-B",
+    orderNumber: "7740",
     productName: "waterbottle",
     totalValue: 850.50,
     isVIP: false,
@@ -52,7 +52,7 @@ export const mockWorkItems: WorkItem[] = [
   },
   {
     id: "wi-103",
-    orderNumber: "ORD-7711-X",
+    orderNumber: "7711",
     productName: "business_card",
     totalValue: 120.00,
     isVIP: false,
@@ -70,7 +70,7 @@ export const mockWorkItems: WorkItem[] = [
   },
   {
     id: "wi-104",
-    orderNumber: "ORD-7755-C",
+    orderNumber: "7755",
     productName: "brochure",
     totalValue: 5600.00,
     isVIP: true,
@@ -81,7 +81,7 @@ export const mockWorkItems: WorkItem[] = [
   },
   {
     id: "wi-105",
-    orderNumber: "ORD-7762-Y",
+    orderNumber: "7762",
     productName: "banner",
     totalValue: 450.00,
     isVIP: false,

@@ -237,6 +237,10 @@ export default function Dashboard() {
     setNewNote("");
   };
 
+  const formatOrderNumber = (num: string) => {
+    return `M-${num.padStart(7, '0')}`;
+  };
+
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-50">
@@ -391,7 +395,7 @@ export default function Dashboard() {
                   <TableCell>
                     <div className="flex flex-col">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{item.orderNumber}</span>
+                        <span className="font-mono font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{formatOrderNumber(item.orderNumber)}</span>
                       </div>
                     </div>
                   </TableCell>
@@ -490,7 +494,7 @@ export default function Dashboard() {
                   </div>
                   <div className="space-y-1">
                     <SheetTitle className="text-4xl font-black font-mono tracking-tighter text-slate-900 leading-none">
-                      {selectedItem.orderNumber}
+                      {formatOrderNumber(selectedItem.orderNumber)}
                     </SheetTitle>
                     <SheetDescription className="text-lg text-slate-500 font-bold capitalize flex items-center gap-2">
                       <FileText className="w-5 h-5 opacity-50"/> {selectedItem.productName.replace('_', ' ')} Production
