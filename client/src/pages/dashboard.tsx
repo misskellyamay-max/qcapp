@@ -599,7 +599,7 @@ export default function Dashboard() {
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-slate-900 leading-none">MOO Backstage</h1>
-              <span className="text-xs font-bold text-[#008258] tracking-widest">Studio pro</span>
+              <span className="text-xs font-bold text-[#008258] tracking-widest uppercase">Quality Control Dashboard</span>
             </div>
           </div>
           <div className="flex items-center gap-6">
