@@ -63,6 +63,7 @@ export default function Dashboard() {
   const [items, setItems] = useState<WorkItem[]>(mockWorkItems);
   const [selectedItem, setSelectedItem] = useState<WorkItem | null>(null);
   const [newNote, setNewNote] = useState("");
+  const [showNoteInput, setShowNoteInput] = useState(false);
   const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
 
   // Selection
@@ -282,6 +283,7 @@ export default function Dashboard() {
     setSelectedItem(updated);
     setItems(items.map(item => item.id === selectedItem.id ? updated : item));
     setNewNote("");
+    setShowNoteInput(false);
   };
 
   if (selectedItem) {
@@ -421,11 +423,68 @@ export default function Dashboard() {
                 {/* Notes History Section */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
-                      Notes <span className="bg-slate-100 text-slate-600 w-4 h-4 flex items-center justify-center rounded-full text-[10px]">{selectedItem.notes.length}</span>
-                    </h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
+                        Notes <span className="bg-slate-100 text-slate-600 w-4 h-4 flex items-center justify-center rounded-full text-[10px]">{selectedItem.notes.length}</span>
+                      </h3>
+                    </div>
+                    {selectedItem.assignee === currentUser && !showNoteInput && (
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        onClick={() => setShowNoteInput(true)}
+                        className="h-8 px-3 text-[10px] font-bold uppercase tracking-widest text-[#008258] hover:text-[#006b48] hover:bg-emerald-50 rounded-lg flex items-center gap-1.5 transition-all"
+                      >
+                        <UserPlus className="w-3.5 h-3.5" />
+                        Add Note
+                      </Button>
+                    )}
                   </div>
                   
+                  {showNoteInput && (
+                    <div className="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100 space-y-3 animate-in fade-in slide-in-from-top-2 duration-300">
+                      <div className="flex justify-between items-center">
+                        <span className="text-[10px] font-black uppercase tracking-widest text-[#008258]">New Note</span>
+                        <span className="text-[9px] font-bold text-slate-400 uppercase italic">Max 5 sentences</span>
+                      </div>
+                      <Textarea 
+                        placeholder="Log detailed QC findings or issues here..." 
+                        value={newNote}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          const sentences = val.split(/[.!?]+/).filter(Boolean);
+                          if (sentences.length <= 5) {
+                            setNewNote(val);
+                          }
+                        }}
+                        className="rounded-xl bg-white border-emerald-100 focus-visible:ring-2 focus-visible:ring-[#008258] min-h-[80px] p-3 font-medium text-slate-700 text-sm shadow-sm"
+                        autoFocus
+                      />
+                      <div className="flex justify-end gap-2">
+                        <Button 
+                          variant="ghost"
+                          onClick={() => {
+                            setShowNoteInput(false);
+                            setNewNote("");
+                          }}
+                          className="h-9 px-4 text-[10px] font-bold uppercase text-slate-400 hover:text-slate-600"
+                        >
+                          Cancel
+                        </Button>
+                        <Button 
+                          onClick={() => {
+                            handleAddNote();
+                            setShowNoteInput(false);
+                          }} 
+                          disabled={!newNote.trim()}
+                          className="bg-[#008258] hover:bg-[#006b48] text-white rounded-xl px-5 h-9 text-[10px] font-bold uppercase tracking-widest shadow-md shadow-emerald-100 transition-all active:scale-95"
+                        >
+                          Save Note
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="space-y-4">
                     {selectedItem.notes.map(note => (
                       <div key={note.id} className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden group">
