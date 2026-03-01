@@ -361,6 +361,61 @@ export default function Dashboard() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-8">
+                {/* Artwork Review Section */}
+                <div className="bg-slate-50 rounded-[2rem] border border-slate-100 p-8 space-y-6">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Artwork Review</h3>
+                    <div className="flex items-center gap-2 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                      <CheckCircle2 className="w-3 h-3" /> Pre-flight Passed
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between bg-white p-6 rounded-2xl border border-slate-100 shadow-sm group hover:border-indigo-100 transition-colors">
+                    <div className="flex items-center gap-5">
+                      <div className="w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center text-orange-500 group-hover:bg-orange-100 transition-colors">
+                        <svg viewBox="0 0 24 24" className="w-8 h-8 fill-current" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 0L24 24H0L12 0Z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <div className="text-sm font-black text-slate-900 mb-0.5">Artwork123.pdf</div>
+                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Adobe Illustrator PDF • 4.2 MB</div>
+                      </div>
+                    </div>
+                    
+                    <Button 
+                      variant="outline" 
+                      className="rounded-xl border-slate-200 hover:border-indigo-600 hover:text-indigo-600 font-bold text-xs h-10 px-4 flex items-center gap-2 transition-all active:scale-95"
+                      onClick={() => window.open('#', '_blank')}
+                    >
+                      <PlayCircle className="w-4 h-4" /> Open in Illustrator
+                    </Button>
+                  </div>
+
+                  <div className="aspect-[4/3] bg-slate-200 rounded-2xl overflow-hidden relative border border-slate-200 group">
+                    <div className="absolute inset-0 flex items-center justify-center bg-slate-100">
+                      <FileText className="w-12 h-12 text-slate-300" />
+                    </div>
+                    <img 
+                      src={`https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=2071&auto=format&fit=crop`} 
+                      alt="Artwork Preview" 
+                      className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent pointer-events-none" />
+                    <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center text-white">
+                      <span className="text-[10px] font-black uppercase tracking-widest bg-slate-900/60 backdrop-blur-md px-3 py-1.5 rounded-lg">Preview Mode</span>
+                      <div className="flex gap-2">
+                         <div className="w-8 h-8 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-white/40 cursor-pointer transition-colors">
+                            <ChevronUp className="w-4 h-4 rotate-180" />
+                         </div>
+                         <div className="w-8 h-8 bg-white/20 backdrop-blur-md rounded-lg flex items-center justify-center hover:bg-white/40 cursor-pointer transition-colors">
+                            <ChevronUp className="w-4 h-4" />
+                         </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="space-y-4">
                   <div className="flex items-center justify-between border-b border-slate-50 pb-3">
                     <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
