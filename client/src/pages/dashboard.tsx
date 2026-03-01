@@ -170,28 +170,28 @@ export default function Dashboard() {
   const getStatusBadge = (status: QCStatus) => {
     switch (status) {
       case 'pending': return (
-        <div className="flex items-center gap-2 bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-slate-200/50 shadow-sm">
+        <div className="flex items-center gap-2 bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-slate-200/50 shadow-sm">
           <Clock className="w-3 h-3" /> Waiting
         </div>
       );
       case 'in_progress': return (
-        <div className="flex items-center gap-2 bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-indigo-100 shadow-sm shadow-indigo-100/50">
-          <PlayCircle className="w-3 h-3 fill-current opacity-80" /> In Review
+        <div className="flex items-center gap-2 bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-indigo-100 shadow-sm shadow-indigo-100/50">
+          <PlayCircle className="w-3 h-3 fill-current opacity-80" /> In review
         </div>
       );
       case 'approved': return (
-        <div className="flex items-center gap-2 bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-emerald-100 shadow-sm shadow-emerald-100/50">
+        <div className="flex items-center gap-2 bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-emerald-100 shadow-sm shadow-emerald-100/50">
           <CheckCircle2 className="w-3 h-3 fill-current opacity-80" /> Passed
         </div>
       );
       case 'rejected': return (
-        <div className="flex items-center gap-2 bg-rose-50 text-rose-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-rose-100 shadow-sm shadow-rose-100/50">
+        <div className="flex items-center gap-2 bg-rose-50 text-rose-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-rose-100 shadow-sm shadow-rose-100/50">
           <XCircle className="w-3 h-3 fill-current opacity-80" /> Failed
         </div>
       );
       case 'on_hold': return (
-        <div className="flex items-center gap-2 bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-amber-100 shadow-sm shadow-amber-100/50">
-          <PauseCircle className="w-3 h-3 fill-current opacity-80" /> On Hold
+        <div className="flex items-center gap-2 bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-amber-100 shadow-sm shadow-amber-100/50">
+          <PauseCircle className="w-3 h-3 fill-current opacity-80" /> On hold
         </div>
       );
     }
@@ -246,8 +246,8 @@ export default function Dashboard() {
               <PlayCircle className="w-6 h-6 fill-current opacity-90" />
             </div>
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-slate-900 leading-none">PrintQC</h1>
-              <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">Studio Pro</span>
+              <h1 className="text-lg font-bold tracking-tight text-slate-900 leading-none">Print QC</h1>
+              <span className="text-[10px] font-bold text-indigo-600 tracking-widest">Studio pro</span>
             </div>
           </div>
           <div className="flex items-center gap-6">
@@ -283,7 +283,7 @@ export default function Dashboard() {
           
           <div className="flex flex-wrap items-center gap-4 p-2 bg-white rounded-[2rem] border border-slate-200 shadow-sm w-full">
             <div className="flex items-center gap-3 px-6 border-r border-slate-100">
-              <span className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">Filters</span>
+              <span className="text-[11px] font-black tracking-[0.2em] text-slate-400">Filters</span>
             </div>
             <div className="flex-1 flex items-center gap-4">
               <Select value={productFilter} onValueChange={setProductFilter}>
@@ -393,16 +393,16 @@ export default function Dashboard() {
                       <div className="flex items-center gap-2">
                         <span className="font-mono font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{item.orderNumber}</span>
                       </div>
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Reference ID: {item.id}</span>
+                      <span className="text-[10px] font-bold text-slate-400 tracking-widest mt-0.5">Reference id: {item.id}</span>
                     </div>
                   </TableCell>
                   <TableCell className="text-center">
                     {item.isVIP ? (
-                      <div className="bg-amber-50 text-amber-600 px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-tighter inline-flex items-center shadow-sm shadow-amber-100/50 border border-amber-100/50">
-                        <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> VIP
+                      <div className="bg-amber-50 text-amber-600 px-2 py-1 rounded-lg text-[10px] font-black tracking-tighter inline-flex items-center shadow-sm shadow-amber-100/50 border border-amber-100/50">
+                        <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Vip
                       </div>
                     ) : (
-                      <span className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">Standard</span>
+                      <span className="text-[10px] font-bold text-slate-300 tracking-widest">Standard</span>
                     )}
                   </TableCell>
                   <TableCell>
@@ -436,7 +436,7 @@ export default function Dashboard() {
                     ) : (
                       <div className="flex items-center gap-2 text-slate-300">
                         <div className="w-6 h-6 rounded-full border-2 border-dashed border-slate-200" />
-                        <span className="text-xs font-bold uppercase tracking-wider italic">Waiting</span>
+                        <span className="text-xs font-bold tracking-wider italic">Waiting</span>
                       </div>
                     )}
                   </TableCell>
@@ -479,13 +479,13 @@ export default function Dashboard() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       {selectedItem.isVIP && (
-                        <div className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center">
-                          <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Priority VIP
+                        <div className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-[10px] font-black tracking-wider flex items-center">
+                          <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Priority vip
                         </div>
                       )}
                       {getStatusBadge(selectedItem.status)}
                     </div>
-                    <div className="flex items-center gap-2 text-slate-400 font-bold text-xs uppercase tracking-widest bg-slate-50 px-3 py-1 rounded-full">
+                    <div className="flex items-center gap-2 text-slate-400 font-bold text-xs bg-slate-50 px-3 py-1 rounded-full">
                       <Clock className="w-3.5 h-3.5" /> {formatTime(selectedItem.timeInQCMinutes)}
                     </div>
                   </div>
