@@ -332,7 +332,7 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="bg-white rounded-[2rem] border border-slate-200 shadow-2xl shadow-slate-200/50 overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-2xl shadow-slate-200/50 overflow-hidden">
           <Table>
             <TableHeader className="bg-[#122e1e] border-b border-emerald-900/20">
               <TableRow className="hover:bg-transparent border-none h-14">
