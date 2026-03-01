@@ -46,7 +46,8 @@ import {
   UserPlus,
   ArrowUpDown,
   ChevronUp,
-  ChevronDown
+  ChevronDown,
+  CheckSquare
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -607,8 +608,8 @@ export default function Dashboard() {
                 <div className="text-xs font-bold text-slate-900">{currentUser}</div>
                 <div className="text-xs text-slate-500 font-medium">Senior Controller</div>
               </div>
-              <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center">
-                <User className="w-4 h-4 text-slate-600" />
+              <div className="w-8 h-8 rounded-lg bg-[#008258] flex items-center justify-center text-white shadow-md shadow-emerald-100">
+                <CheckSquare className="w-4 h-4" />
               </div>
             </div>
           </div>
