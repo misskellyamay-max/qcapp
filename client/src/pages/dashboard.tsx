@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,7 +17,14 @@ import {
   SheetHeader, 
   SheetTitle,
 } from "@/components/ui/sheet";
-import { mockWorkItems, WorkItem, QCStatus } from "@/lib/mock-data";
+import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { mockWorkItems, WorkItem, QCStatus, ProductType } from "@/lib/mock-data";
 import { 
   Clock, 
   AlertCircle, 
@@ -28,7 +35,8 @@ import {
   FileText, 
   DollarSign, 
   Crown,
-  PlayCircle
+  PlayCircle,
+  FilterX
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -38,6 +46,29 @@ export default function Dashboard() {
   const [items, setItems] = useState<WorkItem[]>(mockWorkItems);
   const [selectedItem, setSelectedItem] = useState<WorkItem | null>(null);
   const [newNote, setNewNote] = useState("");
+  
+  // Filters
+  const [productFilter, setProductFilter] = useState<string>("all");
+  const [assigneeFilter, setAssigneeFilter] = useState<string>("all");
+
+  const assignees = useMemo(() => {
+    const list = Array.from(new Set(items.map(i => i.assignee).filter(Boolean))) as string[];
+    return list;
+  }, [items]);
+
+  const filteredItems = useMemo(() => {
+    return items.filter(item => {
+      const matchProduct = productFilter === "all" || item.productName === productFilter;
+      const matchAssignee = assigneeFilter === "all" || 
+        (assigneeFilter === "unassigned" ? !item.assignee : item.assignee === assigneeFilter);
+      return matchProduct && matchAssignee;
+    });
+  }, [items, productFilter, assigneeFilter]);
+
+  const resetFilters = () => {
+    setProductFilter("all");
+    setAssigneeFilter("all");
+  };
 
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -123,10 +154,56 @@ export default function Dashboard() {
       </header>
 
       <main className="container mx-auto px-6 py-8">
-        <div className="flex justify-between items-end mb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <h2 className="text-3xl font-bold tracking-tight mb-1">Queue</h2>
             <p className="text-muted-foreground">Manage and process quality control items.</p>
+          </div>
+          
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col gap-1.5">
+              <span className="text-[10px] font-mono font-bold uppercase text-muted-foreground ml-1">Product Type</span>
+              <Select value={productFilter} onValueChange={setProductFilter}>
+                <SelectTrigger className="w-[160px] bg-card font-medium">
+                  <SelectValue placeholder="All Products" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Products</SelectItem>
+                  <SelectItem value="brochure">Brochures</SelectItem>
+                  <SelectItem value="waterbottle">Water Bottles</SelectItem>
+                  <SelectItem value="business_card">Business Cards</SelectItem>
+                  <SelectItem value="banner">Banners</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <span className="text-[10px] font-mono font-bold uppercase text-muted-foreground ml-1">Assignee</span>
+              <Select value={assigneeFilter} onValueChange={setAssigneeFilter}>
+                <SelectTrigger className="w-[160px] bg-card font-medium">
+                  <SelectValue placeholder="All Assignees" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Assignees</SelectItem>
+                  <SelectItem value="unassigned">Unassigned</SelectItem>
+                  {assignees.map(a => (
+                    <SelectItem key={a} value={a}>{a}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            {(productFilter !== "all" || assigneeFilter !== "all") && (
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={resetFilters}
+                className="mt-5 h-9 text-muted-foreground hover:text-foreground"
+              >
+                <FilterX className="w-4 h-4 mr-2" />
+                Clear
+              </Button>
+            )}
           </div>
         </div>
 
@@ -144,7 +221,7 @@ export default function Dashboard() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {items.map((item) => (
+              {filteredItems.map((item) => (
                 <TableRow 
                   key={item.id} 
                   className="cursor-pointer hover:bg-muted/30 transition-colors"
