@@ -810,7 +810,7 @@ export default function Dashboard() {
 
                           {hoveredItemId === item.id && (
                             <div 
-                              className="absolute bottom-full left-0 mb-2 z-[100] w-80 rounded-2xl border border-slate-200 shadow-2xl overflow-hidden bg-white animate-in fade-in zoom-in-95 duration-200 origin-bottom-left"
+                              className="absolute bottom-full right-0 mb-2 z-[100] w-80 rounded-2xl border border-slate-200 shadow-2xl overflow-hidden bg-white animate-in fade-in zoom-in-95 duration-200 origin-bottom-right"
                               onClick={(e) => e.stopPropagation()}
                             >
                           <div className="bg-[#008258] px-4 py-3 border-b border-[#006b48] flex items-center justify-between shadow-sm">
