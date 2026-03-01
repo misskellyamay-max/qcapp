@@ -383,8 +383,17 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-8">
                 {/* Artwork Review Section */}
-                <div className="bg-slate-50 rounded-[2rem] border border-slate-100 p-8 space-y-6">
-                  <div className="flex items-center justify-between">
+                <div>
+                  <div className="flex justify-end mb-4">
+                    <Button 
+                      className="h-8 px-4 bg-[#008258] hover:bg-[#006b48] text-white text-[10px] font-bold uppercase tracking-widest rounded-lg shadow-md shadow-emerald-100/50 transition-all active:scale-95 flex items-center gap-1.5"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      Approve
+                    </Button>
+                  </div>
+                  <div className="bg-slate-50 rounded-[2rem] border border-slate-100 p-8 space-y-6">
+                    <div className="flex items-center justify-between">
                     <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Artwork Review</h3>
                     <div className="flex items-center gap-2 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-300 w-fit">
                       <CheckCircle2 className="w-3 h-3" /> Pre-flight Passed
