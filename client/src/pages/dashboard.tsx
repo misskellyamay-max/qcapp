@@ -224,27 +224,27 @@ export default function Dashboard() {
   const getStatusBadge = (status: QCStatus) => {
     switch (status) {
       case 'pending': return (
-        <div className="flex items-center gap-2 bg-slate-100 text-slate-700 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-slate-300 shadow-sm">
+        <div className="flex items-center gap-2 bg-slate-100 text-slate-700 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-slate-300 shadow-sm w-fit">
           <Clock className="w-3 h-3" /> Waiting
         </div>
       );
       case 'in_progress': return (
-        <div className="flex items-center gap-2 bg-indigo-50 text-indigo-700 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-indigo-200 shadow-sm shadow-indigo-100/50">
+        <div className="flex items-center gap-2 bg-indigo-50 text-indigo-700 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-indigo-200 shadow-sm shadow-indigo-100/50 w-fit">
           <PlayCircle className="w-3 h-3 fill-current opacity-80" /> In review
         </div>
       );
       case 'approved': return (
-        <div className="flex items-center gap-2 bg-emerald-50 text-emerald-800 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-emerald-200 shadow-sm shadow-emerald-100/50">
+        <div className="flex items-center gap-2 bg-emerald-50 text-emerald-800 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-emerald-200 shadow-sm shadow-emerald-100/50 w-fit">
           <CheckCircle2 className="w-3 h-3 fill-current opacity-80" /> Passed
         </div>
       );
       case 'rejected': return (
-        <div className="flex items-center gap-2 bg-rose-50 text-rose-800 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-rose-200 shadow-sm shadow-rose-100/50">
+        <div className="flex items-center gap-2 bg-rose-50 text-rose-800 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-rose-200 shadow-sm shadow-rose-100/50 w-fit">
           <XCircle className="w-3 h-3 fill-current opacity-80" /> Failed
         </div>
       );
       case 'on_hold': return (
-        <div className="flex items-center gap-2 bg-amber-50 text-amber-800 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-amber-200 shadow-sm shadow-amber-100/50">
+        <div className="flex items-center gap-2 bg-amber-50 text-amber-800 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-amber-200 shadow-sm shadow-amber-100/50 w-fit">
           <PauseCircle className="w-3 h-3 fill-current opacity-80" /> On hold
         </div>
       );
@@ -327,7 +327,7 @@ export default function Dashboard() {
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
                 {selectedItem.isVIP && (
-                  <div className="bg-amber-100 text-amber-800 px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider flex items-center border border-amber-300">
+                  <div className="bg-amber-100 text-amber-800 px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider flex items-center border border-amber-300 w-fit">
                     <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Priority VIP
                   </div>
                 )}
@@ -386,7 +386,7 @@ export default function Dashboard() {
                 <div className="bg-slate-50 rounded-[2rem] border border-slate-100 p-8 space-y-6">
                   <div className="flex items-center justify-between">
                     <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Artwork Review</h3>
-                    <div className="flex items-center gap-2 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-300">
+                    <div className="flex items-center gap-2 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-300 w-fit">
                       <CheckCircle2 className="w-3 h-3" /> Pre-flight Passed
                     </div>
                   </div>
