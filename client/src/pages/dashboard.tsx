@@ -72,6 +72,8 @@ export default function Dashboard() {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [searchError, setSearchError] = useState<boolean>(false);
 
+  const [searchApplied, setSearchApplied] = useState<string>("");
+
   // Sorting
   const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'orderNumber', direction: null });
 
@@ -91,7 +93,7 @@ export default function Dashboard() {
         (assigneeFilter === "unassigned" ? !item.assignee : item.assignee === assigneeFilter);
       
       const orderRef = formatOrderNumber(item.orderNumber).toLowerCase();
-      const matchSearch = !searchQuery || orderRef.includes(searchQuery.toLowerCase()) || item.orderNumber.includes(searchQuery);
+      const matchSearch = !searchApplied || orderRef === searchApplied.toLowerCase() || item.orderNumber === searchApplied;
       
       return matchProduct && matchAssignee && matchSearch;
     });
@@ -101,7 +103,7 @@ export default function Dashboard() {
         let aValue = a[sortConfig.key];
         let bValue = b[sortConfig.key];
 
-        // Handle null/undefined values for strings or numbers
+        // Handle null/undefined values
         if (aValue === null || aValue === undefined) aValue = '';
         if (bValue === null || bValue === undefined) bValue = '';
 
@@ -116,7 +118,7 @@ export default function Dashboard() {
     }
 
     return result;
-  }, [items, productFilter, assigneeFilter, sortConfig]);
+  }, [items, productFilter, assigneeFilter, searchApplied, sortConfig]);
 
   const handleSort = (key: SortConfig['key']) => {
     setSortConfig(prev => ({
@@ -138,17 +140,21 @@ export default function Dashboard() {
     e.preventDefault();
     const query = searchQuery.trim();
     if (!query) {
+      setSearchApplied("");
       setSearchError(false);
       return;
     }
 
     const exists = items.some(item => 
-      formatOrderNumber(item.orderNumber).toLowerCase().includes(query.toLowerCase()) || 
-      item.orderNumber.includes(query)
+      formatOrderNumber(item.orderNumber).toLowerCase() === query.toLowerCase() || 
+      item.orderNumber === query
     );
 
-    setSearchError(!exists);
-    if (!exists) {
+    if (exists) {
+      setSearchApplied(query);
+      setSearchError(false);
+    } else {
+      setSearchError(true);
       setTimeout(() => setSearchError(false), 3000);
     }
   };
@@ -157,6 +163,7 @@ export default function Dashboard() {
     setProductFilter("all");
     setAssigneeFilter("all");
     setSearchQuery("");
+    setSearchApplied("");
     setSearchError(false);
     setSortConfig({ key: 'orderNumber', direction: null });
   };
@@ -540,7 +547,7 @@ export default function Dashboard() {
                 </Select>
               </div>
 
-              {(productFilter !== "all" || assigneeFilter !== "all" || searchQuery) && (
+              {(productFilter !== "all" || assigneeFilter !== "all" || searchApplied) && (
                 <Button 
                   variant="ghost" 
                   size="sm" 
