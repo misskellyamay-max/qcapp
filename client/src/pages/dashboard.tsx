@@ -341,7 +341,7 @@ export default function Dashboard() {
                 <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 min-w-[160px]">
                   <div className="text-[10px] font-black text-slate-400 mb-1 uppercase tracking-widest">Active Assignee</div>
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-md shadow-indigo-200">
+                    <div className="w-8 h-8 rounded-full bg-[#008258] flex items-center justify-center text-xs font-bold text-white shadow-md shadow-emerald-100">
                       {(selectedItem.assignee || "?").charAt(0)}
                     </div>
                     <span className="font-bold text-slate-900 text-sm">{selectedItem.assignee || "Unassigned"}</span>
@@ -349,7 +349,7 @@ export default function Dashboard() {
                 </div>
                 {!selectedItem.assignee && (
                   <Button 
-                    className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-[74px] px-6 rounded-2xl shadow-md shadow-indigo-100 transition-all active:scale-[0.98] text-xs uppercase tracking-widest flex flex-col gap-1.5" 
+                    className="bg-[#008258] hover:bg-[#006b48] text-white font-bold h-[74px] px-6 rounded-2xl shadow-md shadow-emerald-100 transition-all active:scale-[0.98] text-xs uppercase tracking-widest flex flex-col gap-1.5" 
                     onClick={() => handleAssign(selectedItem.id)}
                   >
                     <UserPlus className="w-4 h-4" />
