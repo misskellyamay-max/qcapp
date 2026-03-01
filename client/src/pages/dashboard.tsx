@@ -539,6 +539,7 @@ export default function Dashboard() {
                   <div className="flex items-center">Wait time <SortIcon columnKey="timeInQCMinutes" /></div>
                 </TableHead>
                 <TableHead className="text-[11px] font-bold tracking-widest text-white/80">Status</TableHead>
+                <TableHead className="text-[11px] font-bold tracking-widest text-white/80">Notes</TableHead>
                 <TableHead className="text-[11px] font-bold tracking-widest text-white/80">Assignee</TableHead>
                 <TableHead className="text-right pr-10 text-[11px] font-bold tracking-widest text-white/80">Control</TableHead>
               </TableRow>
@@ -592,6 +593,28 @@ export default function Dashboard() {
                   </TableCell>
                   <TableCell>
                     {getStatusBadge(item.status)}
+                  </TableCell>
+                  <TableCell>
+                    {item.notes.length > 0 ? (
+                      <div className="flex items-center gap-1.5">
+                        <div className="flex -space-x-2">
+                          {item.notes.slice(0, 3).map((_, i) => (
+                            <div key={i} className="w-6 h-6 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center shadow-sm">
+                              <FileText className="w-3 h-3 text-indigo-500" />
+                            </div>
+                          ))}
+                        </div>
+                        {item.notes.length > 0 && (
+                          <span className="text-[10px] font-bold text-slate-400 tabular-nums">
+                            {item.notes.length}
+                          </span>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="w-6 h-6 rounded-full border-2 border-dashed border-slate-100 flex items-center justify-center">
+                        <div className="w-1 h-1 rounded-full bg-slate-200" />
+                      </div>
+                    )}
                   </TableCell>
                   <TableCell>
                     {item.assignee ? (
