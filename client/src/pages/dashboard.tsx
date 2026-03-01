@@ -316,35 +316,35 @@ export default function Dashboard() {
           </div>
         </header>
 
-        <main className="container mx-auto px-6 py-10 max-w-5xl">
-          <div className="space-y-12">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-100 pb-10">
-              <div className="space-y-4">
-                <div className="flex items-center gap-3 text-slate-400 font-bold text-xs uppercase tracking-[0.2em]">
-                  <Clock className="w-4 h-4" /> Time in QC: {formatTime(selectedItem.timeInQCMinutes)}
+        <main className="container mx-auto px-6 py-8 max-w-4xl">
+          <div className="space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-8">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-slate-400 font-bold text-[10px] uppercase tracking-[0.2em]">
+                  <Clock className="w-3.5 h-3.5" /> Time in QC: {formatTime(selectedItem.timeInQCMinutes)}
                 </div>
-                <h2 className="text-6xl font-black tracking-tighter text-slate-900 leading-none">
+                <h2 className="text-4xl font-black tracking-tighter text-slate-900 leading-none">
                   {formatOrderNumber(selectedItem.orderNumber)}
                 </h2>
-                <div className="text-2xl text-slate-500 font-bold capitalize flex items-center gap-3">
-                  <FileText className="w-7 h-7 opacity-50"/> {selectedItem.productName.replace('_', ' ')} Production
+                <div className="text-lg text-slate-500 font-bold capitalize flex items-center gap-2">
+                  <FileText className="w-5 h-5 opacity-50"/> {selectedItem.productName.replace('_', ' ')} Production
                 </div>
               </div>
 
-              <div className="flex gap-4">
-                <div className="bg-slate-50 p-6 rounded-3xl border border-slate-100 min-w-[200px]">
-                  <div className="text-xs font-black text-slate-400 mb-2 uppercase tracking-widest">Total Valuation</div>
-                  <div className="text-3xl font-black text-slate-900">
+              <div className="flex gap-3">
+                <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 min-w-[160px]">
+                  <div className="text-[10px] font-black text-slate-400 mb-1 uppercase tracking-widest">Total Valuation</div>
+                  <div className="text-xl font-black text-slate-900">
                     {formatCurrency(selectedItem.totalValue)}
                   </div>
                 </div>
-                <div className="bg-slate-50 p-6 rounded-3xl border border-slate-100 min-w-[200px]">
-                  <div className="text-xs font-black text-slate-400 mb-2 uppercase tracking-widest">Active Assignee</div>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-sm font-bold text-white shadow-lg shadow-indigo-200">
+                <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 min-w-[160px]">
+                  <div className="text-[10px] font-black text-slate-400 mb-1 uppercase tracking-widest">Active Assignee</div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-md shadow-indigo-200">
                       {(selectedItem.assignee || "?").charAt(0)}
                     </div>
-                    <span className="font-bold text-slate-900 text-lg">{selectedItem.assignee || "Unassigned"}</span>
+                    <span className="font-bold text-slate-900 text-sm">{selectedItem.assignee || "Unassigned"}</span>
                   </div>
                 </div>
               </div>
@@ -352,55 +352,55 @@ export default function Dashboard() {
 
             {!selectedItem.assignee && (
               <Button 
-                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-16 rounded-3xl shadow-xl shadow-indigo-100 transition-all active:scale-[0.99] text-lg" 
+                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-10 rounded-xl shadow-md shadow-indigo-100 transition-all active:scale-[0.98] text-sm" 
                 onClick={() => handleAssign(selectedItem.id)}
               >
-                Take Exclusive Ownership
+                Take ownership
               </Button>
             )}
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-              <div className="lg:col-span-2 space-y-10">
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between border-b border-slate-50 pb-4">
-                    <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
-                      QC Documentation <span className="bg-slate-100 text-slate-600 w-5 h-5 flex items-center justify-center rounded-full text-xs">{selectedItem.notes.length}</span>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <div className="lg:col-span-2 space-y-8">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-slate-50 pb-3">
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
+                      QC Documentation <span className="bg-slate-100 text-slate-600 w-4 h-4 flex items-center justify-center rounded-full text-[10px]">{selectedItem.notes.length}</span>
                     </h3>
                   </div>
                   
-                  <div className="space-y-8">
+                  <div className="space-y-6">
                     {selectedItem.notes.map(note => (
-                      <div key={note.id} className="relative pl-8 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-indigo-100 before:rounded-full">
-                        <div className="flex justify-between items-center mb-3">
-                          <span className="text-sm font-black text-slate-900">{note.author}</span>
-                          <span className="text-xs font-bold text-slate-400 uppercase">
+                      <div key={note.id} className="relative pl-6 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-indigo-100 before:rounded-full">
+                        <div className="flex justify-between items-center mb-1">
+                          <span className="text-xs font-black text-slate-900">{note.author}</span>
+                          <span className="text-[10px] font-bold text-slate-400 uppercase">
                             {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • {new Date(note.timestamp).toLocaleDateString()}
                           </span>
                         </div>
-                        <p className="text-slate-600 text-base leading-relaxed font-medium">{note.text}</p>
+                        <p className="text-slate-600 text-sm leading-relaxed font-medium">{note.text}</p>
                       </div>
                     ))}
                     {selectedItem.notes.length === 0 && (
-                      <div className="py-20 flex flex-col items-center justify-center border-2 border-dashed border-slate-100 rounded-[3rem] text-slate-300">
-                        <FileText className="w-12 h-12 mb-4 opacity-20" />
-                        <span className="text-sm font-bold uppercase tracking-widest opacity-50">No Documentation Available</span>
+                      <div className="py-12 flex flex-col items-center justify-center border-2 border-dashed border-slate-100 rounded-[2rem] text-slate-300">
+                        <FileText className="w-8 h-8 mb-2 opacity-20" />
+                        <span className="text-[10px] font-bold uppercase tracking-widest opacity-50">No Documentation Available</span>
                       </div>
                     )}
                   </div>
 
                   {selectedItem.assignee === currentUser && (
-                    <div className="pt-10 border-t border-slate-50 space-y-4">
+                    <div className="pt-8 border-t border-slate-50 space-y-3">
                       <Textarea 
                         placeholder="Log detailed QC findings or issues here..." 
                         value={newNote}
                         onChange={(e) => setNewNote(e.target.value)}
-                        className="rounded-3xl bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-indigo-600 min-h-[160px] p-6 font-medium text-slate-700 text-lg"
+                        className="rounded-2xl bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-indigo-600 min-h-[120px] p-4 font-medium text-slate-700 text-sm"
                       />
                       <div className="flex justify-end">
                         <Button 
                           onClick={handleAddNote} 
                           disabled={!newNote.trim()}
-                          className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl px-10 h-14 font-bold shadow-lg shadow-indigo-100 transition-all active:scale-95"
+                          className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl px-6 h-10 text-xs font-bold shadow-md shadow-indigo-100 transition-all active:scale-95"
                         >
                           Submit Log Entry
                         </Button>
@@ -410,31 +410,31 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div className="space-y-8">
+              <div className="space-y-6">
                 {selectedItem.assignee === currentUser && (
-                  <div className="space-y-6 bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 sticky top-24">
-                    <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 text-center">Decision Control</h3>
-                    <div className="flex flex-col gap-4">
+                  <div className="space-y-4 bg-slate-50 p-6 rounded-[2rem] border border-slate-100 sticky top-24">
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 text-center">Decision Control</h3>
+                    <div className="flex flex-col gap-3">
                       <Button 
                         variant="outline" 
-                        className="h-24 rounded-3xl flex flex-col gap-2 font-bold text-sm bg-emerald-50 text-emerald-700 border-emerald-100 hover:bg-emerald-100 transition-all group"
+                        className="h-16 rounded-2xl flex flex-col gap-1 font-bold text-xs bg-emerald-50 text-emerald-700 border-emerald-100 hover:bg-emerald-100 transition-all group p-2"
                         onClick={() => handleUpdateStatus('approved')}
                       >
-                        <CheckCircle2 className="w-8 h-8 transition-transform group-hover:scale-110" /> Approve Production
+                        <CheckCircle2 className="w-5 h-5 transition-transform group-hover:scale-110" /> Approve Production
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="h-24 rounded-3xl flex flex-col gap-2 font-bold text-sm bg-amber-50 text-amber-700 border-amber-100 hover:bg-amber-100 transition-all group"
+                        className="h-16 rounded-2xl flex flex-col gap-1 font-bold text-xs bg-amber-50 text-amber-700 border-amber-100 hover:bg-amber-100 transition-all group p-2"
                         onClick={() => handleUpdateStatus('on_hold')}
                       >
-                        <PauseCircle className="w-8 h-8 transition-transform group-hover:scale-110" /> Place on Hold
+                        <PauseCircle className="w-5 h-5 transition-transform group-hover:scale-110" /> Place on Hold
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="h-24 rounded-3xl flex flex-col gap-2 font-bold text-sm bg-rose-50 text-rose-700 border-rose-100 hover:bg-rose-100 transition-all group"
+                        className="h-16 rounded-2xl flex flex-col gap-1 font-bold text-xs bg-rose-50 text-rose-700 border-rose-100 hover:bg-rose-100 transition-all group p-2"
                         onClick={() => handleUpdateStatus('rejected')}
                       >
-                        <XCircle className="w-8 h-8 transition-transform group-hover:scale-110" /> Reject / Scrap
+                        <XCircle className="w-5 h-5 transition-transform group-hover:scale-110" /> Reject / Scrap
                       </Button>
                     </div>
                   </div>
