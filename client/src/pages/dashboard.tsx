@@ -69,6 +69,8 @@ export default function Dashboard() {
   // Filters
   const [productFilter, setProductFilter] = useState<string>("all");
   const [assigneeFilter, setAssigneeFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [searchError, setSearchError] = useState<boolean>(false);
 
   // Sorting
   const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'orderNumber', direction: null });
@@ -83,7 +85,11 @@ export default function Dashboard() {
       const matchProduct = productFilter === "all" || item.productName === productFilter;
       const matchAssignee = assigneeFilter === "all" || 
         (assigneeFilter === "unassigned" ? !item.assignee : item.assignee === assigneeFilter);
-      return matchProduct && matchAssignee;
+      
+      const orderRef = formatOrderNumber(item.orderNumber).toLowerCase();
+      const matchSearch = !searchQuery || orderRef.includes(searchQuery.toLowerCase()) || item.orderNumber.includes(searchQuery);
+      
+      return matchProduct && matchAssignee && matchSearch;
     });
 
     if (sortConfig.direction) {
@@ -122,6 +128,25 @@ export default function Dashboard() {
     return sortConfig.direction === 'asc' 
       ? <ChevronUp className="w-3 h-3 ml-1.5 text-emerald-400" />
       : <ChevronDown className="w-3 h-3 ml-1.5 text-emerald-400" />;
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const query = searchQuery.trim();
+    if (!query) {
+      setSearchError(false);
+      return;
+    }
+
+    const exists = items.some(item => 
+      formatOrderNumber(item.orderNumber).toLowerCase().includes(query.toLowerCase()) || 
+      item.orderNumber.includes(query)
+    );
+
+    setSearchError(!exists);
+    if (!exists) {
+      setTimeout(() => setSearchError(false), 3000);
+    }
   };
 
   const resetFilters = () => {
@@ -457,11 +482,33 @@ export default function Dashboard() {
             )}
           </div>
           
-          <div className="flex flex-wrap items-center gap-4 p-2 bg-white rounded-[2rem] border border-slate-200 shadow-sm w-full">
-            <div className="flex items-center gap-3 px-6 border-r border-slate-100">
-              <span className="text-xs font-black tracking-[0.2em] text-slate-400">Filters</span>
-            </div>
-            <div className="flex-1 flex items-center gap-4">
+          <div className="flex flex-col md:flex-row items-center gap-4 w-full">
+            <form onSubmit={handleSearch} className="relative flex-1 group">
+              <div className={`absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors ${searchError ? 'text-rose-500' : 'text-slate-400 group-focus-within:text-indigo-500'}`}>
+                <FileText className="w-5 h-5" />
+              </div>
+              <input
+                type="text"
+                placeholder="Search order ref (e.g. 1234)..."
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  if (searchError) setSearchError(false);
+                }}
+                className={`w-full pl-12 pr-4 h-12 bg-white rounded-2xl border ${searchError ? 'border-rose-200 focus:ring-rose-100' : 'border-slate-200 focus:ring-indigo-100'} focus:outline-none focus:ring-4 transition-all font-bold text-slate-700 placeholder:text-slate-300 placeholder:font-medium`}
+              />
+              {searchError && (
+                <div className="absolute -bottom-6 left-4 flex items-center gap-1.5 text-rose-500 text-[10px] font-black uppercase tracking-widest animate-in fade-in slide-in-from-top-1 duration-300">
+                  <AlertCircle className="w-3 h-3" /> Order not found
+                </div>
+              )}
+            </form>
+            
+            <div className="flex flex-wrap items-center gap-4 p-1 bg-white rounded-2xl border border-slate-200 shadow-sm flex-[2]">
+              <div className="flex items-center gap-3 px-6 border-r border-slate-100">
+                <span className="text-xs font-black tracking-[0.2em] text-slate-400">Filters</span>
+              </div>
+              <div className="flex-1 flex items-center gap-4">
               <Select value={productFilter} onValueChange={setProductFilter}>
                 <SelectTrigger className="flex-1 border-none bg-transparent shadow-none focus:ring-0 font-bold text-slate-700 h-12">
                   <SelectValue placeholder="All Products" />
