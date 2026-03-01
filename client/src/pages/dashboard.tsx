@@ -230,7 +230,7 @@ export default function Dashboard() {
     };
     const updated = {
       ...selectedItem,
-      notes: [...selectedItem.notes, note]
+      notes: [note, ...selectedItem.notes]
     };
     setSelectedItem(updated);
     setItems(items.map(item => item.id === selectedItem.id ? updated : item));
