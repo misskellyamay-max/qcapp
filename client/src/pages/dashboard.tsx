@@ -268,6 +268,16 @@ export default function Dashboard() {
     setItems(items.map(item => item.id === selectedItem.id ? updated : item));
   };
 
+  const handleDeleteNote = (noteId: string) => {
+    if (!selectedItem) return;
+    const updated = {
+      ...selectedItem,
+      notes: selectedItem.notes.filter(n => n.id !== noteId)
+    };
+    setSelectedItem(updated);
+    setItems(items.map(item => item.id === selectedItem.id ? updated : item));
+  };
+
   const handleAddNote = () => {
     if (!selectedItem || !newNote.trim()) return;
     const note = {
@@ -494,9 +504,19 @@ export default function Dashboard() {
                             </div>
                             <span className="text-xs font-black text-slate-900">{note.author}</span>
                           </div>
-                          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
-                            {new Date(note.timestamp).toLocaleDateString()} • {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                          </span>
+                          <div className="flex items-center gap-3">
+                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
+                              {new Date(note.timestamp).toLocaleDateString()} • {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            </span>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => handleDeleteNote(note.id)}
+                              className="w-6 h-6 rounded-lg text-slate-300 hover:text-rose-500 hover:bg-rose-50 transition-colors"
+                            >
+                              <XCircle className="w-3.5 h-3.5" />
+                            </Button>
+                          </div>
                         </div>
                         <p className="text-slate-600 text-sm leading-relaxed font-medium pl-8">{note.text}</p>
                       </div>
