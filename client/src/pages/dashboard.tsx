@@ -623,7 +623,7 @@ export default function Dashboard() {
               <div className="flex items-center gap-3 animate-in fade-in slide-in-from-left-4 duration-500">
                 <Button 
                   onClick={handleBulkAssign}
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl shadow-indigo-100 px-6 h-11 rounded-xl transition-all active:scale-95"
+                  className="bg-[#008258] hover:bg-[#006b48] text-white shadow-xl shadow-emerald-100 px-6 h-11 rounded-xl transition-all active:scale-95 border-none"
                   data-testid="btn-bulk-assign"
                 >
                   <UserPlus className="w-4 h-4 mr-2 stroke-[2.5px]" />
