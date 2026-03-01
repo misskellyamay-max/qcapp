@@ -343,13 +343,13 @@ export default function Dashboard() {
                   className="text-[11px] font-bold uppercase tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
                   onClick={() => handleSort('orderNumber')}
                 >
-                  <div className="flex items-center">Order Ref <SortIcon columnKey="orderNumber" /></div>
+                  <div className="flex items-center">Order ref <SortIcon columnKey="orderNumber" /></div>
                 </TableHead>
                 <TableHead 
                   className="text-[11px] font-bold uppercase tracking-widest text-slate-400 text-center cursor-pointer group/head transition-colors hover:text-indigo-600"
                   onClick={() => handleSort('isVIP')}
                 >
-                  <div className="flex items-center justify-center">VIP <SortIcon columnKey="isVIP" /></div>
+                  <div className="flex items-center justify-center">Vip <SortIcon columnKey="isVIP" /></div>
                 </TableHead>
                 <TableHead 
                   className="text-[11px] font-bold uppercase tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
@@ -367,7 +367,7 @@ export default function Dashboard() {
                   className="text-[11px] font-bold uppercase tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
                   onClick={() => handleSort('timeInQCMinutes')}
                 >
-                  <div className="flex items-center">Wait Time <SortIcon columnKey="timeInQCMinutes" /></div>
+                  <div className="flex items-center">Wait time <SortIcon columnKey="timeInQCMinutes" /></div>
                 </TableHead>
                 <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Status</TableHead>
                 <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Assignee</TableHead>
