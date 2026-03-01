@@ -739,12 +739,12 @@ export default function Dashboard() {
                           >
                             <div className="flex -space-x-2">
                               {item.notes.slice(0, 3).map((_, i) => (
-                                <div key={i} className="w-6 h-6 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center shadow-sm group-hover/notes:border-indigo-100 transition-colors">
-                                  <FileText className="w-3 h-3 text-indigo-500" />
+                                <div key={i} className="w-6 h-6 rounded-full bg-slate-50 border-2 border-white flex items-center justify-center shadow-sm group-hover/notes:border-[#008258]/20 transition-colors">
+                                  <FileText className="w-3 h-3 text-[#008258]" />
                                 </div>
                               ))}
                             </div>
-                            <span className="text-xs font-bold text-slate-400 tabular-nums group-hover/notes:text-indigo-600 transition-colors">
+                            <span className="text-xs font-bold text-slate-400 tabular-nums group-hover/notes:text-[#008258] transition-colors">
                               {item.notes.length}
                             </span>
                           </div>
@@ -754,23 +754,28 @@ export default function Dashboard() {
                               className="absolute bottom-full left-0 mb-2 z-[100] w-80 rounded-2xl border border-slate-200 shadow-2xl overflow-hidden bg-white animate-in fade-in zoom-in-95 duration-200 origin-bottom-left"
                               onClick={(e) => e.stopPropagation()}
                             >
-                              <div className="bg-slate-50 px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-                                <span className="text-xs font-black uppercase tracking-widest text-slate-400">Recent logs</span>
-                                <Badge variant="secondary" className="bg-white text-slate-600 text-xs font-bold">{item.notes.length} total</Badge>
-                              </div>
-                              <div className="max-h-[300px] overflow-y-auto p-2 space-y-1">
-                                {item.notes.map((note) => (
-                                  <div key={note.id} className="p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
-                                    <div className="flex justify-between items-center mb-1">
-                                      <span className="text-xs font-black text-slate-900">{note.author}</span>
-                                    <span className="text-xs font-bold text-slate-400">
-                                      {new Date(note.timestamp).toLocaleDateString()}
-                                    </span>
+                          <div className="bg-[#008258] px-4 py-3 border-b border-[#006b48] flex items-center justify-between shadow-sm">
+                            <span className="text-[10px] font-black uppercase tracking-widest text-white">Latest Notes</span>
+                            <Badge variant="secondary" className="bg-white/20 text-white border-white/20 text-[10px] font-bold">{item.notes.length} total</Badge>
+                          </div>
+                          <div className="max-h-[300px] overflow-y-auto p-2 space-y-2 bg-white">
+                            {item.notes.map((note) => (
+                              <div key={note.id} className="p-3 rounded-xl bg-slate-50 border border-slate-100 shadow-sm transition-all hover:border-[#008258]/30">
+                                <div className="flex justify-between items-center mb-1.5">
+                                  <span className="text-[10px] font-black text-slate-900 flex items-center gap-1.5">
+                                    <div className="w-4 h-4 rounded-full bg-[#008258] flex items-center justify-center text-[8px] text-white font-bold">
+                                      {note.author.charAt(0)}
                                     </div>
-                                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">{note.text}</p>
-                                  </div>
-                                ))}
+                                    {note.author}
+                                  </span>
+                                  <span className="text-[9px] font-bold text-slate-400">
+                                    {new Date(note.timestamp).toLocaleDateString()}
+                                  </span>
+                                </div>
+                                <p className="text-[11px] text-slate-600 leading-relaxed font-medium">"{note.text}"</p>
                               </div>
+                            ))}
+                          </div>
                             </div>
                           )}
                         </div>
