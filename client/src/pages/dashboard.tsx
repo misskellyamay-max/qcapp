@@ -393,7 +393,6 @@ export default function Dashboard() {
                       <div className="flex items-center gap-2">
                         <span className="font-mono font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{item.orderNumber}</span>
                       </div>
-                      <span className="text-[10px] font-bold text-slate-400 tracking-widest mt-0.5">Reference id: {item.id}</span>
                     </div>
                   </TableCell>
                   <TableCell className="text-center">
