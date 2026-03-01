@@ -176,27 +176,27 @@ export default function Dashboard() {
   const getStatusBadge = (status: QCStatus) => {
     switch (status) {
       case 'pending': return (
-        <div className="flex items-center gap-2 bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-slate-200/50 shadow-sm">
+        <div className="flex items-center gap-2 bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-xs font-black tracking-widest border border-slate-200/50 shadow-sm">
           <Clock className="w-3 h-3" /> Waiting
         </div>
       );
       case 'in_progress': return (
-        <div className="flex items-center gap-2 bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-indigo-100 shadow-sm shadow-indigo-100/50">
+        <div className="flex items-center gap-2 bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full text-xs font-black tracking-widest border border-indigo-100 shadow-sm shadow-indigo-100/50">
           <PlayCircle className="w-3 h-3 fill-current opacity-80" /> In review
         </div>
       );
       case 'approved': return (
-        <div className="flex items-center gap-2 bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-emerald-100 shadow-sm shadow-emerald-100/50">
+        <div className="flex items-center gap-2 bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-xs font-black tracking-widest border border-emerald-100 shadow-sm shadow-emerald-100/50">
           <CheckCircle2 className="w-3 h-3 fill-current opacity-80" /> Passed
         </div>
       );
       case 'rejected': return (
-        <div className="flex items-center gap-2 bg-rose-50 text-rose-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-rose-100 shadow-sm shadow-rose-100/50">
+        <div className="flex items-center gap-2 bg-rose-50 text-rose-600 px-3 py-1 rounded-full text-xs font-black tracking-widest border border-rose-100 shadow-sm shadow-rose-100/50">
           <XCircle className="w-3 h-3 fill-current opacity-80" /> Failed
         </div>
       );
       case 'on_hold': return (
-        <div className="flex items-center gap-2 bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-[10px] font-black tracking-widest border border-amber-100 shadow-sm shadow-amber-100/50">
+        <div className="flex items-center gap-2 bg-amber-50 text-amber-600 px-3 py-1 rounded-full text-xs font-black tracking-widest border border-amber-100 shadow-sm shadow-amber-100/50">
           <PauseCircle className="w-3 h-3 fill-current opacity-80" /> On hold
         </div>
       );
@@ -271,7 +271,7 @@ export default function Dashboard() {
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
                 {selectedItem.isVIP && (
-                  <div className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center">
+                  <div className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider flex items-center">
                     <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Priority VIP
                   </div>
                 )}
@@ -298,13 +298,13 @@ export default function Dashboard() {
 
               <div className="flex gap-4">
                 <div className="bg-slate-50 p-6 rounded-3xl border border-slate-100 min-w-[200px]">
-                  <div className="text-[10px] font-black text-slate-400 mb-2 uppercase tracking-widest">Total Valuation</div>
+                  <div className="text-xs font-black text-slate-400 mb-2 uppercase tracking-widest">Total Valuation</div>
                   <div className="text-3xl font-black text-slate-900 font-mono">
                     {formatCurrency(selectedItem.totalValue)}
                   </div>
                 </div>
                 <div className="bg-slate-50 p-6 rounded-3xl border border-slate-100 min-w-[200px]">
-                  <div className="text-[10px] font-black text-slate-400 mb-2 uppercase tracking-widest">Active Assignee</div>
+                  <div className="text-xs font-black text-slate-400 mb-2 uppercase tracking-widest">Active Assignee</div>
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-sm font-bold text-white shadow-lg shadow-indigo-200">
                       {(selectedItem.assignee || "?").charAt(0)}
@@ -328,8 +328,8 @@ export default function Dashboard() {
               <div className="lg:col-span-2 space-y-10">
                 <div className="space-y-6">
                   <div className="flex items-center justify-between border-b border-slate-50 pb-4">
-                    <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
-                      QC Documentation <span className="bg-slate-100 text-slate-600 w-5 h-5 flex items-center justify-center rounded-full text-[10px]">{selectedItem.notes.length}</span>
+                    <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2">
+                      QC Documentation <span className="bg-slate-100 text-slate-600 w-5 h-5 flex items-center justify-center rounded-full text-xs">{selectedItem.notes.length}</span>
                     </h3>
                   </div>
                   
@@ -338,7 +338,7 @@ export default function Dashboard() {
                       <div key={note.id} className="relative pl-8 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-indigo-100 before:rounded-full">
                         <div className="flex justify-between items-center mb-3">
                           <span className="text-sm font-black text-slate-900">{note.author}</span>
-                          <span className="text-[10px] font-bold text-slate-400 uppercase">
+                          <span className="text-xs font-bold text-slate-400 uppercase">
                             {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • {new Date(note.timestamp).toLocaleDateString()}
                           </span>
                         </div>
@@ -378,7 +378,7 @@ export default function Dashboard() {
               <div className="space-y-8">
                 {selectedItem.assignee === currentUser && (
                   <div className="space-y-6 bg-slate-50 p-8 rounded-[2.5rem] border border-slate-100 sticky top-24">
-                    <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400 text-center">Decision Control</h3>
+                    <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 text-center">Decision Control</h3>
                     <div className="flex flex-col gap-4">
                       <Button 
                         variant="outline" 
@@ -422,14 +422,14 @@ export default function Dashboard() {
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-slate-900 leading-none">Print QC</h1>
-              <span className="text-[10px] font-bold text-indigo-600 tracking-widest">Studio pro</span>
+              <span className="text-xs font-bold text-indigo-600 tracking-widest">Studio pro</span>
             </div>
           </div>
           <div className="flex items-center gap-6">
             <div className="hidden sm:flex items-center gap-4 border-r border-slate-200 pr-6">
               <div className="text-right">
                 <div className="text-xs font-bold text-slate-900">{currentUser}</div>
-                <div className="text-[10px] text-slate-500 font-medium">Senior Controller</div>
+                <div className="text-xs text-slate-500 font-medium">Senior Controller</div>
               </div>
               <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center">
                 <User className="w-4 h-4 text-slate-600" />
@@ -458,7 +458,7 @@ export default function Dashboard() {
           
           <div className="flex flex-wrap items-center gap-4 p-2 bg-white rounded-[2rem] border border-slate-200 shadow-sm w-full">
             <div className="flex items-center gap-3 px-6 border-r border-slate-100">
-              <span className="text-[11px] font-black tracking-[0.2em] text-slate-400">Filters</span>
+              <span className="text-xs font-black tracking-[0.2em] text-slate-400">Filters</span>
             </div>
             <div className="flex-1 flex items-center gap-4">
               <Select value={productFilter} onValueChange={setProductFilter}>
@@ -507,7 +507,7 @@ export default function Dashboard() {
           <Table>
             <TableHeader className="bg-[#122e1e] border-b border-emerald-900/20">
               <TableRow className="hover:bg-transparent border-none h-14">
-                <TableHead className="w-[80px] text-center">
+                <TableHead className="w-[80px] text-center uppercase">
                   <Checkbox 
                     checked={sortedAndFilteredItems.length > 0 && selectedIds.size === sortedAndFilteredItems.length}
                     onCheckedChange={toggleSelectAll}
@@ -515,39 +515,39 @@ export default function Dashboard() {
                   />
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
+                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white uppercase"
                   onClick={() => handleSort('orderNumber')}
                 >
                   <div className="flex items-center">Order ref <SortIcon columnKey="orderNumber" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-white/80 text-center cursor-pointer group/head transition-colors hover:text-white"
+                  className="text-xs font-bold tracking-widest text-white/80 text-center cursor-pointer group/head transition-colors hover:text-white uppercase"
                   onClick={() => handleSort('isVIP')}
                 >
                   <div className="flex items-center justify-center">VIP <SortIcon columnKey="isVIP" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
+                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white uppercase"
                   onClick={() => handleSort('productName')}
                 >
                   <div className="flex items-center">Product <SortIcon columnKey="productName" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
+                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white uppercase"
                   onClick={() => handleSort('totalValue')}
                 >
                   <div className="flex items-center">Value <SortIcon columnKey="totalValue" /></div>
                 </TableHead>
                 <TableHead 
-                  className="text-[11px] font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white"
+                  className="text-xs font-bold tracking-widest text-white/80 cursor-pointer group/head transition-colors hover:text-white uppercase"
                   onClick={() => handleSort('timeInQCMinutes')}
                 >
                   <div className="flex items-center">Wait time <SortIcon columnKey="timeInQCMinutes" /></div>
                 </TableHead>
-                <TableHead className="text-[11px] font-bold tracking-widest text-white/80">Status</TableHead>
-                <TableHead className="text-[11px] font-bold tracking-widest text-white/80">Notes</TableHead>
-                <TableHead className="text-[11px] font-bold tracking-widest text-white/80">Assignee</TableHead>
-                <TableHead className="text-right pr-10 text-[11px] font-bold tracking-widest text-white/80">Control</TableHead>
+                <TableHead className="text-xs font-bold tracking-widest text-white/80 uppercase">Status</TableHead>
+                <TableHead className="text-xs font-bold tracking-widest text-white/80 uppercase">Notes</TableHead>
+                <TableHead className="text-xs font-bold tracking-widest text-white/80 uppercase">Assignee</TableHead>
+                <TableHead className="text-right pr-10 text-xs font-bold tracking-widest text-white/80 uppercase">Control</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -567,17 +567,17 @@ export default function Dashboard() {
                   <TableCell>
                     <div className="flex flex-col">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{formatOrderNumber(item.orderNumber)}</span>
+                        <span className="font-mono font-bold text-xs text-slate-900 group-hover:text-indigo-600 transition-colors">{formatOrderNumber(item.orderNumber)}</span>
                       </div>
                     </div>
                   </TableCell>
                   <TableCell className="text-center">
                     {item.isVIP ? (
-                      <div className="bg-amber-50 text-amber-600 px-2 py-1 rounded-lg text-[10px] font-black tracking-tighter inline-flex items-center shadow-sm shadow-amber-100/50 border border-amber-100/50">
+                      <div className="bg-amber-50 text-amber-600 px-2 py-1 rounded-lg text-xs font-black tracking-tighter inline-flex items-center shadow-sm shadow-amber-100/50 border border-amber-100/50">
                         <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> VIP
                       </div>
                     ) : (
-                      <span className="text-[10px] font-bold text-slate-300 tracking-widest">Standard</span>
+                      <span className="text-xs font-bold text-slate-300 tracking-widest">Standard</span>
                     )}
                   </TableCell>
                   <TableCell>
@@ -585,11 +585,11 @@ export default function Dashboard() {
                       <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
                         <FileText className="w-5 h-5 text-slate-400" />
                       </div>
-                      <span className="font-bold text-slate-700 capitalize">{item.productName.replace('_', ' ')}</span>
+                      <span className="font-bold text-xs text-slate-700 capitalize">{item.productName.replace('_', ' ')}</span>
                     </div>
                   </TableCell>
                   <TableCell>
-                    <span className="font-mono text-slate-600">{formatCurrency(item.totalValue)}</span>
+                    <span className="font-mono text-xs text-slate-600">{formatCurrency(item.totalValue)}</span>
                   </TableCell>
                   <TableCell>
                     <div className={`flex items-center gap-2 px-3 py-1.5 rounded-full w-fit font-bold text-xs ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-600' : 'bg-slate-100 text-slate-600'}`}>
@@ -618,7 +618,7 @@ export default function Dashboard() {
                                 </div>
                               ))}
                             </div>
-                            <span className="text-[10px] font-bold text-slate-400 tabular-nums group-hover/notes:text-indigo-600 transition-colors">
+                            <span className="text-xs font-bold text-slate-400 tabular-nums group-hover/notes:text-indigo-600 transition-colors">
                               {item.notes.length}
                             </span>
                           </div>
@@ -629,17 +629,17 @@ export default function Dashboard() {
                               onClick={(e) => e.stopPropagation()}
                             >
                               <div className="bg-slate-50 px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-                                <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">Recent logs</span>
-                                <Badge variant="secondary" className="bg-white text-slate-600 text-[9px] font-bold">{item.notes.length} total</Badge>
+                                <span className="text-xs font-black uppercase tracking-widest text-slate-400">Recent logs</span>
+                                <Badge variant="secondary" className="bg-white text-slate-600 text-xs font-bold">{item.notes.length} total</Badge>
                               </div>
                               <div className="max-h-[300px] overflow-y-auto p-2 space-y-1">
                                 {item.notes.map((note) => (
                                   <div key={note.id} className="p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
                                     <div className="flex justify-between items-center mb-1">
-                                      <span className="text-[10px] font-black text-slate-900">{note.author}</span>
-                                      <span className="text-[9px] font-bold text-slate-400">
-                                        {new Date(note.timestamp).toLocaleDateString()}
-                                      </span>
+                                      <span className="text-xs font-black text-slate-900">{note.author}</span>
+                                    <span className="text-xs font-bold text-slate-400">
+                                      {new Date(note.timestamp).toLocaleDateString()}
+                                    </span>
                                     </div>
                                     <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">{note.text}</p>
                                   </div>
@@ -657,10 +657,10 @@ export default function Dashboard() {
                   <TableCell>
                     {item.assignee ? (
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center text-[10px] font-bold text-indigo-600">
+                        <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center text-xs font-bold text-indigo-600">
                           {item.assignee.charAt(0)}
                         </div>
-                        <span className="text-sm font-bold text-slate-700">{item.assignee}</span>
+                        <span className="text-xs font-bold text-slate-700">{item.assignee}</span>
                       </div>
                     ) : (
                       <div className="flex items-center gap-2 text-slate-300">
@@ -673,7 +673,7 @@ export default function Dashboard() {
                     <Button 
                       variant="ghost" 
                       size="sm"
-                      className="rounded-xl font-bold text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700 px-4 transition-all"
+                      className="rounded-xl font-bold text-xs text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700 px-4 transition-all"
                       onClick={(e) => {
                         e.stopPropagation();
                         setSelectedItem(item);
