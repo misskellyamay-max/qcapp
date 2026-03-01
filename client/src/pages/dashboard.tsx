@@ -269,7 +269,6 @@ export default function Dashboard() {
           <div className="flex items-center gap-6">
             <div>
               <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 mb-2">QC Queue</h2>
-              <p className="text-slate-500 font-medium">Monitoring <span className="text-slate-900 font-bold">{sortedAndFilteredItems.length}</span> active production orders</p>
             </div>
             {selectedIds.size > 0 && (
               <div className="flex items-center gap-3 animate-in fade-in slide-in-from-left-4 duration-500">
