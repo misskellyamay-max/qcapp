@@ -384,7 +384,13 @@ export default function Dashboard() {
               <div className="lg:col-span-2 space-y-8">
                 {/* Artwork Review Section */}
                 <div>
-                  <div className="flex justify-end mb-4">
+                  <div className="flex justify-end gap-2 mb-4">
+                    <Button 
+                      className="h-8 px-4 bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold uppercase tracking-widest rounded-lg shadow-md shadow-rose-100/50 transition-all active:scale-95 flex items-center gap-1.5"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      Reject
+                    </Button>
                     <Button 
                       className="h-8 px-4 bg-[#008258] hover:bg-[#006b48] text-white text-[10px] font-bold uppercase tracking-widest rounded-lg shadow-md shadow-emerald-100/50 transition-all active:scale-95 flex items-center gap-1.5"
                     >
