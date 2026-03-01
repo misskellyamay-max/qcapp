@@ -507,49 +507,50 @@ export default function Dashboard() {
             </form>
             
             <div className="flex flex-wrap items-center gap-4 p-1 bg-white rounded-2xl border border-slate-200 shadow-sm flex-[2]">
-              <div className="flex items-center gap-3 px-6 border-r border-slate-100">
+              <div className="flex items-center gap-3 px-6 border-r border-slate-100 h-12">
                 <span className="text-xs font-black tracking-[0.2em] text-slate-400">Filters</span>
               </div>
               <div className="flex-1 flex items-center gap-4">
-              <Select value={productFilter} onValueChange={setProductFilter}>
-                <SelectTrigger className="flex-1 border-none bg-transparent shadow-none focus:ring-0 font-bold text-slate-700 h-12">
-                  <SelectValue placeholder="All Products" />
-                </SelectTrigger>
-                <SelectContent className="rounded-xl border-slate-200">
-                  <SelectItem value="all" className="font-medium">All Products</SelectItem>
-                  <SelectItem value="brochure" className="font-medium">Brochures</SelectItem>
-                  <SelectItem value="waterbottle" className="font-medium">Water Bottles</SelectItem>
-                  <SelectItem value="business_card" className="font-medium">Business Cards</SelectItem>
-                  <SelectItem value="banner" className="font-medium">Banners</SelectItem>
-                </SelectContent>
-              </Select>
+                <Select value={productFilter} onValueChange={setProductFilter}>
+                  <SelectTrigger className="flex-1 border-none bg-transparent shadow-none focus:ring-0 font-bold text-slate-700 h-12">
+                    <SelectValue placeholder="All Products" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl border-slate-200">
+                    <SelectItem value="all" className="font-medium">All Products</SelectItem>
+                    <SelectItem value="brochure" className="font-medium">Brochures</SelectItem>
+                    <SelectItem value="waterbottle" className="font-medium">Water Bottles</SelectItem>
+                    <SelectItem value="business_card" className="font-medium">Business Cards</SelectItem>
+                    <SelectItem value="banner" className="font-medium">Banners</SelectItem>
+                  </SelectContent>
+                </Select>
 
-              <div className="w-px h-8 bg-slate-100" />
+                <div className="w-px h-8 bg-slate-100" />
 
-              <Select value={assigneeFilter} onValueChange={setAssigneeFilter}>
-                <SelectTrigger className="flex-1 border-none bg-transparent shadow-none focus:ring-0 font-bold text-slate-700 h-12">
-                  <SelectValue placeholder="All Assignees" />
-                </SelectTrigger>
-                <SelectContent className="rounded-xl border-slate-200">
-                  <SelectItem value="all" className="font-medium">All Assignees</SelectItem>
-                  <SelectItem value="unassigned" className="font-medium">Unassigned</SelectItem>
-                  {assignees.map(a => (
-                    <SelectItem key={a} value={a} className="font-medium">{a}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                <Select value={assigneeFilter} onValueChange={setAssigneeFilter}>
+                  <SelectTrigger className="flex-1 border-none bg-transparent shadow-none focus:ring-0 font-bold text-slate-700 h-12">
+                    <SelectValue placeholder="All Assignees" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl border-slate-200">
+                    <SelectItem value="all" className="font-medium">All Assignees</SelectItem>
+                    <SelectItem value="unassigned" className="font-medium">Unassigned</SelectItem>
+                    {assignees.map(a => (
+                      <SelectItem key={a} value={a} className="font-medium">{a}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {(productFilter !== "all" || assigneeFilter !== "all" || searchQuery) && (
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={resetFilters}
+                  className="h-10 w-10 rounded-full text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors mr-2"
+                >
+                  <FilterX className="w-5 h-5" />
+                </Button>
+              )}
             </div>
-
-            {(productFilter !== "all" || assigneeFilter !== "all" || searchQuery) && (
-              <Button 
-                variant="ghost" 
-                size="sm" 
-                onClick={resetFilters}
-                className="h-10 w-10 rounded-full text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors mr-2"
-              >
-                <FilterX className="w-5 h-5" />
-              </Button>
-            )}
           </div>
         </div>
 
