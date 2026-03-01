@@ -553,7 +553,6 @@ export default function Dashboard() {
                 >
                   <div className="flex items-center">Assignee <SortIcon columnKey="assignee" /></div>
                 </TableHead>
-                <TableHead className="text-right pr-10 text-xs font-bold tracking-widest text-white/80">Control</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -674,19 +673,6 @@ export default function Dashboard() {
                         <span className="text-xs font-bold tracking-wider italic">Waiting</span>
                       </div>
                     )}
-                  </TableCell>
-                  <TableCell className="text-right pr-8">
-                    <Button 
-                      variant="ghost" 
-                      size="sm"
-                      className="rounded-xl font-bold text-xs text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700 px-4 transition-all"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedItem(item);
-                      }}
-                    >
-                      Process Order
-                    </Button>
                   </TableCell>
                 </TableRow>
               ))}
