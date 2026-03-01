@@ -686,7 +686,7 @@ export default function Dashboard() {
         </main>
       </div>
     );
-  }
+  };
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans">
