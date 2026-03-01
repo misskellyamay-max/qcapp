@@ -794,12 +794,8 @@ export default function Dashboard() {
                             className="flex items-center gap-1.5 cursor-help group/notes transition-opacity hover:opacity-80"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <div className="flex -space-x-2">
-                              {item.notes.slice(0, 3).map((_, i) => (
-                                <div key={i} className="w-6 h-6 rounded-full bg-slate-50 border-2 border-white flex items-center justify-center shadow-sm group-hover/notes:border-[#008258]/20 transition-colors">
-                                  <FileText className="w-3 h-3 text-[#008258]" />
-                                </div>
-                              ))}
+                            <div className="w-6 h-6 rounded-lg bg-slate-50 border-2 border-white flex items-center justify-center shadow-sm group-hover/notes:border-[#008258]/20 transition-colors">
+                              <FileText className="w-3 h-3 text-[#008258]" />
                             </div>
                             <span className="text-xs font-bold text-slate-400 tabular-nums group-hover/notes:text-[#008258] transition-colors">
                               {item.notes.length}
