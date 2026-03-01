@@ -38,11 +38,19 @@ import {
   Crown,
   PlayCircle,
   FilterX,
-  UserPlus
+  UserPlus,
+  ArrowUpDown,
+  ChevronUp,
+  ChevronDown
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
 const currentUser = "Current User"; // Mock logged in user
+
+type SortConfig = {
+  key: keyof WorkItem | 'timeInQCMinutes';
+  direction: 'asc' | 'desc' | null;
+};
 
 export default function Dashboard() {
   const [items, setItems] = useState<WorkItem[]>(mockWorkItems);
@@ -56,30 +64,70 @@ export default function Dashboard() {
   const [productFilter, setProductFilter] = useState<string>("all");
   const [assigneeFilter, setAssigneeFilter] = useState<string>("all");
 
+  // Sorting
+  const [sortConfig, setSortConfig] = useState<SortConfig>({ key: 'orderNumber', direction: null });
+
   const assignees = useMemo(() => {
     const list = Array.from(new Set(items.map(i => i.assignee).filter(Boolean))) as string[];
     return list;
   }, [items]);
 
-  const filteredItems = useMemo(() => {
-    return items.filter(item => {
+  const sortedAndFilteredItems = useMemo(() => {
+    let result = items.filter(item => {
       const matchProduct = productFilter === "all" || item.productName === productFilter;
       const matchAssignee = assigneeFilter === "all" || 
         (assigneeFilter === "unassigned" ? !item.assignee : item.assignee === assigneeFilter);
       return matchProduct && matchAssignee;
     });
-  }, [items, productFilter, assigneeFilter]);
+
+    if (sortConfig.direction) {
+      result.sort((a, b) => {
+        const aValue = a[sortConfig.key];
+        const bValue = b[sortConfig.key];
+
+        if (aValue === null || aValue === undefined) return 1;
+        if (bValue === null || bValue === undefined) return -1;
+
+        if (aValue < bValue) {
+          return sortConfig.direction === 'asc' ? -1 : 1;
+        }
+        if (aValue > bValue) {
+          return sortConfig.direction === 'asc' ? 1 : -1;
+        }
+        return 0;
+      });
+    }
+
+    return result;
+  }, [items, productFilter, assigneeFilter, sortConfig]);
+
+  const handleSort = (key: SortConfig['key']) => {
+    setSortConfig(prev => ({
+      key,
+      direction: prev.key === key && prev.direction === 'asc' ? 'desc' : 'asc'
+    }));
+  };
+
+  const SortIcon = ({ columnKey }: { columnKey: SortConfig['key'] }) => {
+    if (sortConfig.key !== columnKey || !sortConfig.direction) {
+      return <ArrowUpDown className="w-3 h-3 ml-1.5 opacity-30 group-hover/head:opacity-100 transition-opacity" />;
+    }
+    return sortConfig.direction === 'asc' 
+      ? <ChevronUp className="w-3 h-3 ml-1.5 text-indigo-600" />
+      : <ChevronDown className="w-3 h-3 ml-1.5 text-indigo-600" />;
+  };
 
   const resetFilters = () => {
     setProductFilter("all");
     setAssigneeFilter("all");
+    setSortConfig({ key: 'orderNumber', direction: null });
   };
 
   const toggleSelectAll = () => {
-    if (selectedIds.size === filteredItems.length) {
+    if (selectedIds.size === sortedAndFilteredItems.length) {
       setSelectedIds(new Set());
     } else {
-      setSelectedIds(new Set(filteredItems.map(i => i.id)));
+      setSelectedIds(new Set(sortedAndFilteredItems.map(i => i.id)));
     }
   };
 
@@ -289,23 +337,48 @@ export default function Dashboard() {
               <TableRow className="hover:bg-transparent border-none h-14">
                 <TableHead className="w-[80px] text-center">
                   <Checkbox 
-                    checked={filteredItems.length > 0 && selectedIds.size === filteredItems.length}
+                    checked={sortedAndFilteredItems.length > 0 && selectedIds.size === sortedAndFilteredItems.length}
                     onCheckedChange={toggleSelectAll}
                     className="rounded-md border-slate-300 data-[state=checked]:bg-indigo-600 data-[state=checked]:border-indigo-600"
                   />
                 </TableHead>
-                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Order Ref</TableHead>
-                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400 text-center">VIP</TableHead>
-                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Product</TableHead>
-                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Value</TableHead>
-                <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Wait Time</TableHead>
+                <TableHead 
+                  className="text-[11px] font-bold uppercase tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  onClick={() => handleSort('orderNumber')}
+                >
+                  <div className="flex items-center">Order Ref <SortIcon columnKey="orderNumber" /></div>
+                </TableHead>
+                <TableHead 
+                  className="text-[11px] font-bold uppercase tracking-widest text-slate-400 text-center cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  onClick={() => handleSort('isVIP')}
+                >
+                  <div className="flex items-center justify-center">VIP <SortIcon columnKey="isVIP" /></div>
+                </TableHead>
+                <TableHead 
+                  className="text-[11px] font-bold uppercase tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  onClick={() => handleSort('productName')}
+                >
+                  <div className="flex items-center">Product <SortIcon columnKey="productName" /></div>
+                </TableHead>
+                <TableHead 
+                  className="text-[11px] font-bold uppercase tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  onClick={() => handleSort('totalValue')}
+                >
+                  <div className="flex items-center">Value <SortIcon columnKey="totalValue" /></div>
+                </TableHead>
+                <TableHead 
+                  className="text-[11px] font-bold uppercase tracking-widest text-slate-400 cursor-pointer group/head transition-colors hover:text-indigo-600"
+                  onClick={() => handleSort('timeInQCMinutes')}
+                >
+                  <div className="flex items-center">Wait Time <SortIcon columnKey="timeInQCMinutes" /></div>
+                </TableHead>
                 <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Status</TableHead>
                 <TableHead className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Assignee</TableHead>
                 <TableHead className="text-right pr-10 text-[11px] font-bold uppercase tracking-widest text-slate-400">Control</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredItems.map((item) => (
+              {sortedAndFilteredItems.map((item) => (
                 <TableRow 
                   key={item.id} 
                   className={`group transition-all duration-300 border-b border-slate-50 h-20 ${selectedIds.has(item.id) ? 'bg-indigo-50/40' : 'hover:bg-slate-50/80'}`}
