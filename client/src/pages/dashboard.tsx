@@ -436,7 +436,7 @@ export default function Dashboard() {
                         className="h-8 px-3 text-[10px] font-bold uppercase tracking-widest text-[#008258] hover:text-[#006b48] hover:bg-emerald-50 rounded-lg flex items-center gap-1.5 transition-all"
                       >
                         <UserPlus className="w-3.5 h-3.5" />
-                        Add Note
+                        Create note
                       </Button>
                     )}
                   </div>
