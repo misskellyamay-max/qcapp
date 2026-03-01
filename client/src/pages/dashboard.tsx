@@ -46,7 +46,8 @@ import {
   UserPlus,
   ArrowUpDown,
   ChevronUp,
-  ChevronDown
+  ChevronDown,
+  Check
 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -311,8 +312,8 @@ export default function Dashboard() {
               </Button>
               <div className="h-6 w-px bg-slate-200 mx-2" />
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#008258] shadow-md shadow-emerald-50 border border-emerald-50">
-                  <CheckCircle2 className="w-5 h-5 fill-current opacity-90" />
+                <div className="w-8 h-8 rounded-lg bg-[#008258] flex items-center justify-center text-white shadow-md shadow-emerald-50">
+                  <Check className="w-4 h-4 stroke-[4px]" />
                 </div>
                 <h1 className="text-md font-bold tracking-tight text-slate-900">Print QC</h1>
               </div>
@@ -593,8 +594,8 @@ export default function Dashboard() {
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-50">
         <div className="container mx-auto px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-[#008258] shadow-lg shadow-emerald-100 border border-emerald-50">
-              <CheckCircle2 className="w-6 h-6 fill-current opacity-90" />
+            <div className="w-10 h-10 bg-[#008258] rounded-xl flex items-center justify-center text-white shadow-lg shadow-emerald-100">
+              <Check className="w-6 h-6 stroke-[4px]" />
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-slate-900 leading-none">Print QC</h1>
