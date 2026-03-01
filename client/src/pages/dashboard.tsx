@@ -52,8 +52,6 @@ import { Textarea } from "@/components/ui/textarea";
 
 import zimmerPdf from "@/assets/images/zimmer-pdf-layout.png";
 
-import mooLogo from "@/assets/images/moo-logo.png";
-
 const currentUser = "Current User"; // Mock logged in user
 
 type SortConfig = {
@@ -313,8 +311,8 @@ export default function Dashboard() {
               </Button>
               <div className="h-6 w-px bg-slate-200 mx-2" />
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg overflow-hidden shadow-md shadow-emerald-100">
-                  <img src={mooLogo} alt="MOO" className="w-full h-full object-cover" />
+                <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white">
+                  <PlayCircle className="w-5 h-5 fill-current opacity-90" />
                 </div>
                 <h1 className="text-md font-bold tracking-tight text-slate-900">Print QC</h1>
               </div>
@@ -595,12 +593,12 @@ export default function Dashboard() {
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur-md sticky top-0 z-50">
         <div className="container mx-auto px-6 py-3 flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-emerald-200">
-              <img src={mooLogo} alt="MOO" className="w-full h-full object-cover" />
+            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-200">
+              <PlayCircle className="w-6 h-6 fill-current opacity-90" />
             </div>
             <div>
               <h1 className="text-lg font-bold tracking-tight text-slate-900 leading-none">Print QC</h1>
-              <span className="text-xs font-bold text-[#008258] tracking-widest">Studio pro</span>
+              <span className="text-xs font-bold text-indigo-600 tracking-widest">Studio pro</span>
             </div>
           </div>
           <div className="flex items-center gap-6">
@@ -609,8 +607,8 @@ export default function Dashboard() {
                 <div className="text-xs font-bold text-slate-900">{currentUser}</div>
                 <div className="text-xs text-slate-500 font-medium">Senior Controller</div>
               </div>
-              <div className="w-8 h-8 rounded-lg overflow-hidden border border-slate-200 shadow-sm">
-                <img src={mooLogo} alt="User" className="w-full h-full object-cover" />
+              <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center">
+                <User className="w-4 h-4 text-slate-600" />
               </div>
             </div>
           </div>
