@@ -400,11 +400,11 @@ export default function Dashboard() {
                   </div>
                   <div className="bg-slate-50 rounded-[2rem] border border-slate-100 p-8 space-y-6">
                     <div className="flex items-center justify-between">
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Artwork Review</h3>
-                    <div className="flex items-center gap-2 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-300 w-fit">
-                      <CheckCircle2 className="w-3 h-3" /> Pre-flight Passed
+                      <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Artwork Review</h3>
+                      <div className="flex items-center gap-2 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-300 w-fit">
+                        <CheckCircle2 className="w-3 h-3" /> Pre-flight Passed
+                      </div>
                     </div>
-                  </div>
                   
                   <div className="flex items-center justify-between bg-white p-6 rounded-2xl border border-slate-100 shadow-sm group hover:border-indigo-100 transition-colors">
                     <div className="flex items-center gap-5">
@@ -647,37 +647,6 @@ export default function Dashboard() {
                     </div>
                   )}
                 </div>
-              </div>
-
-              <div className="space-y-6">
-                {selectedItem.assignee === currentUser && (
-                  <div className="space-y-4 bg-slate-50 p-6 rounded-[2rem] border border-slate-100 sticky top-24">
-                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 text-center">Decision Control</h3>
-                    <div className="flex flex-col gap-3">
-                      <Button 
-                        variant="outline" 
-                        className="h-16 rounded-2xl flex flex-col gap-1 font-bold text-xs bg-emerald-50 text-emerald-700 border-emerald-100 hover:bg-emerald-100 transition-all group p-2"
-                        onClick={() => handleUpdateStatus('approved')}
-                      >
-                        <CheckCircle2 className="w-5 h-5 transition-transform group-hover:scale-110" /> Approve Production
-                      </Button>
-                      <Button 
-                        variant="outline" 
-                        className="h-16 rounded-2xl flex flex-col gap-1 font-bold text-xs bg-amber-50 text-amber-700 border-amber-100 hover:bg-amber-100 transition-all group p-2"
-                        onClick={() => handleUpdateStatus('on_hold')}
-                      >
-                        <PauseCircle className="w-5 h-5 transition-transform group-hover:scale-110" /> Place on Hold
-                      </Button>
-                      <Button 
-                        variant="outline" 
-                        className="h-16 rounded-2xl flex flex-col gap-1 font-bold text-xs bg-rose-50 text-rose-700 border-rose-100 hover:bg-rose-100 transition-all group p-2"
-                        onClick={() => handleUpdateStatus('rejected')}
-                      >
-                        <XCircle className="w-5 h-5 transition-transform group-hover:scale-110" /> Reject / Scrap
-                      </Button>
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
           </div>
