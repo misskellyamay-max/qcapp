@@ -502,7 +502,7 @@ export default function Dashboard() {
                           <SelectTrigger className="w-full h-12 rounded-2xl border-slate-200 bg-slate-50">
                             <SelectValue placeholder="Select a reason..." />
                           </SelectTrigger>
-                          <SelectContent className="rounded-2xl border-slate-200">
+                          <SelectContent className="rounded-2xl border-slate-200 z-[400]">
                             <SelectItem value="no_reply" className="font-medium text-sm">No reply from customer</SelectItem>
                             <SelectItem value="cancellation" className="font-medium text-sm">Customer cancellation</SelectItem>
                             <SelectItem value="policy" className="font-medium text-sm">Content policy violation</SelectItem>
