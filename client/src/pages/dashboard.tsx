@@ -504,8 +504,10 @@ export default function Dashboard() {
                           </SelectTrigger>
                           <SelectContent className="rounded-2xl border-slate-200">
                             <SelectItem value="no_reply" className="font-medium text-sm">No reply from customer</SelectItem>
-                            <SelectItem value="low_res" className="font-medium text-sm">Artwork quality insufficient</SelectItem>
-                            <SelectItem value="technical" className="font-medium text-sm">Technical production error</SelectItem>
+                            <SelectItem value="cancellation" className="font-medium text-sm">Customer cancellation</SelectItem>
+                            <SelectItem value="policy" className="font-medium text-sm">Content policy violation</SelectItem>
+                            <SelectItem value="copyright" className="font-medium text-sm">Copyright infringement</SelectItem>
+                            <SelectItem value="fraud" className="font-medium text-sm">Suspected fraudulent order</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
