@@ -71,6 +71,10 @@ export default function Dashboard() {
   const [hoveredItemId, setHoveredItemId] = useState<string | null>(null);
   const [isOpeningIllustrator, setIsOpeningIllustrator] = useState(false);
   const [illustratorSuccess, setIllustratorSuccess] = useState(false);
+  const [showApproveConfirm, setShowApproveConfirm] = useState(false);
+  const [showRejectConfirm, setShowRejectConfirm] = useState(false);
+  const [selectedReasons, setSelectedReasons] = useState<string[]>([]);
+  const [rejectReason, setRejectReason] = useState<string>("");
 
   // Selection
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -224,27 +228,27 @@ export default function Dashboard() {
   const getStatusBadge = (status: QCStatus) => {
     switch (status) {
       case 'pending': return (
-        <div className="flex items-center gap-2 bg-slate-100 text-slate-700 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-slate-300 shadow-sm w-fit">
+        <div className="flex items-center gap-2 bg-slate-100 text-slate-700 px-3 h-7 rounded-lg text-[10px] font-black tracking-widest border border-slate-300 shadow-sm w-fit">
           <Clock className="w-3 h-3" /> Waiting
         </div>
       );
       case 'in_progress': return (
-        <div className="flex items-center gap-2 bg-indigo-50 text-indigo-700 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-indigo-200 shadow-sm shadow-indigo-100/50 w-fit">
+        <div className="flex items-center gap-2 bg-indigo-50 text-indigo-700 px-3 h-7 rounded-lg text-[10px] font-black tracking-widest border border-indigo-200 shadow-sm shadow-indigo-100/50 w-fit">
           <PlayCircle className="w-3 h-3 fill-current opacity-80" /> In review
         </div>
       );
       case 'approved': return (
-        <div className="flex items-center gap-2 bg-emerald-50 text-emerald-800 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-emerald-200 shadow-sm shadow-emerald-100/50 w-fit">
+        <div className="flex items-center gap-2 bg-emerald-50 text-emerald-800 px-3 h-7 rounded-lg text-[10px] font-black tracking-widest border border-emerald-200 shadow-sm shadow-emerald-100/50 w-fit">
           <CheckCircle2 className="w-3 h-3 fill-current opacity-80" /> Passed
         </div>
       );
       case 'rejected': return (
-        <div className="flex items-center gap-2 bg-rose-50 text-rose-800 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-rose-200 shadow-sm shadow-rose-100/50 w-fit">
+        <div className="flex items-center gap-2 bg-rose-50 text-rose-800 px-3 h-7 rounded-lg text-[10px] font-black tracking-widest border border-rose-200 shadow-sm shadow-rose-100/50 w-fit">
           <XCircle className="w-3 h-3 fill-current opacity-80" /> Failed
         </div>
       );
       case 'on_hold': return (
-        <div className="flex items-center gap-2 bg-amber-50 text-amber-800 px-3 py-1 rounded-lg text-[10px] font-black tracking-widest border border-amber-200 shadow-sm shadow-amber-100/50 w-fit">
+        <div className="flex items-center gap-2 bg-amber-50 text-amber-800 px-3 h-7 rounded-lg text-[10px] font-black tracking-widest border border-amber-200 shadow-sm shadow-amber-100/50 w-fit">
           <PauseCircle className="w-3 h-3 fill-current opacity-80" /> On hold
         </div>
       );
@@ -327,7 +331,7 @@ export default function Dashboard() {
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
                 {selectedItem.isVIP && (
-                  <div className="bg-amber-100 text-amber-800 px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider flex items-center border border-amber-300 w-fit">
+                  <div className="bg-amber-100 text-amber-800 px-3 h-7 rounded-lg text-xs font-black uppercase tracking-wider flex items-center border border-amber-300 w-fit">
                     <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> Priority VIP
                   </div>
                 )}
@@ -382,6 +386,153 @@ export default function Dashboard() {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-8">
+                {/* QC Approval Section */}
+                <div className="bg-[#122e1e] rounded-[2rem] p-8 space-y-6 text-white shadow-2xl shadow-emerald-900/20">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-1">
+                      <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-400/80">Quality Control Decision</h3>
+                      <p className="text-xs text-emerald-100/60 font-medium">Select the final status for this work item</p>
+                    </div>
+                    <div className="bg-emerald-900/50 px-3 py-1.5 rounded-xl border border-emerald-800/50 flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400">Final Review</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <Button 
+                      onClick={() => setShowApproveConfirm(true)}
+                      className="h-20 bg-[#008258] hover:bg-[#006b48] text-white rounded-2xl flex flex-col items-center justify-center gap-2 border-none transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-emerald-900/40"
+                    >
+                      <CheckCircle2 className="w-6 h-6" />
+                      <span className="text-[10px] font-black uppercase tracking-widest">Approve</span>
+                    </Button>
+
+                    <Button 
+                      onClick={() => setShowRejectConfirm(true)}
+                      className="h-20 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl flex flex-col items-center justify-center gap-2 border-none transition-all hover:scale-[1.02] active:scale-95 shadow-lg shadow-rose-900/40"
+                    >
+                      <XCircle className="w-6 h-6" />
+                      <span className="text-[10px] font-black uppercase tracking-widest">Reject</span>
+                    </Button>
+
+                    <Button 
+                      onClick={() => {
+                        const newStatus = selectedItem.status === 'on_hold' ? 'in_progress' : 'on_hold';
+                        handleUpdateStatus(newStatus);
+                      }}
+                      className={`h-20 rounded-2xl flex flex-col items-center justify-center gap-2 border-none transition-all hover:scale-[1.02] active:scale-95 shadow-lg ${selectedItem.status === 'on_hold' ? 'bg-amber-500 hover:bg-amber-600 text-white shadow-amber-900/40' : 'bg-slate-700 hover:bg-slate-600 text-white shadow-slate-900/40'}`}
+                    >
+                      <PauseCircle className="w-6 h-6" />
+                      <span className="text-[10px] font-black uppercase tracking-widest">{selectedItem.status === 'on_hold' ? 'Resume' : 'On Hold'}</span>
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Modals */}
+                {showApproveConfirm && (
+                  <div className="fixed inset-0 z-[300] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
+                    <div className="bg-white rounded-[2.5rem] w-full max-w-md p-8 shadow-2xl space-y-6 animate-in zoom-in-95 duration-300">
+                      <div className="flex flex-col items-center text-center space-y-4">
+                        <div className="w-16 h-16 bg-emerald-100 rounded-3xl flex items-center justify-center text-[#008258]">
+                          <CheckCircle2 className="w-8 h-8" />
+                        </div>
+                        <div className="space-y-2">
+                          <h3 className="text-2xl font-black text-slate-900 tracking-tight">Approve Order?</h3>
+                          <p className="text-slate-500 text-sm font-medium">Are you sure you want to approve this order for production?</p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Approval Reasons (Multi-select)</label>
+                        <div className="flex flex-wrap gap-2">
+                          {['Bleed Margins', 'Placement', 'Color Profile', 'Resolution', 'Typography'].map(reason => (
+                            <button
+                              key={reason}
+                              onClick={() => {
+                                setSelectedReasons(prev => prev.includes(reason) ? prev.filter(r => r !== reason) : [...prev, reason]);
+                              }}
+                              className={`px-3 py-1.5 rounded-lg text-[10px] font-bold transition-all border ${selectedReasons.includes(reason) ? 'bg-[#008258] text-white border-[#008258]' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-emerald-200'}`}
+                            >
+                              {reason}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="flex gap-3 pt-2">
+                        <Button 
+                          variant="outline" 
+                          onClick={() => setShowApproveConfirm(false)}
+                          className="flex-1 h-12 rounded-2xl border-slate-200 text-slate-500 font-bold uppercase text-[10px] tracking-widest"
+                        >
+                          Cancel
+                        </Button>
+                        <Button 
+                          onClick={() => {
+                            setItems(prev => prev.filter(i => i.id !== selectedItem.id));
+                            setSelectedItem(null);
+                            setShowApproveConfirm(false);
+                          }}
+                          className="flex-1 h-12 rounded-2xl bg-[#008258] hover:bg-[#006b48] text-white font-bold uppercase text-[10px] tracking-widest shadow-lg shadow-emerald-100"
+                        >
+                          Continue
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {showRejectConfirm && (
+                  <div className="fixed inset-0 z-[300] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
+                    <div className="bg-white rounded-[2.5rem] w-full max-w-md p-8 shadow-2xl space-y-6 animate-in zoom-in-95 duration-300">
+                      <div className="flex flex-col items-center text-center space-y-4">
+                        <div className="w-16 h-16 bg-rose-100 rounded-3xl flex items-center justify-center text-rose-600">
+                          <XCircle className="w-8 h-8" />
+                        </div>
+                        <div className="space-y-2">
+                          <h3 className="text-2xl font-black text-slate-900 tracking-tight">Reject Order?</h3>
+                          <p className="text-slate-500 text-sm font-medium">Are you sure you want to reject this order? This will mark it as failed.</p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Rejection Reason</label>
+                        <Select value={rejectReason} onValueChange={setRejectReason}>
+                          <SelectTrigger className="w-full h-12 rounded-2xl border-slate-200 bg-slate-50">
+                            <SelectValue placeholder="Select a reason..." />
+                          </SelectTrigger>
+                          <SelectContent className="rounded-2xl border-slate-200">
+                            <SelectItem value="no_reply" className="font-medium text-sm">No reply from customer</SelectItem>
+                            <SelectItem value="low_res" className="font-medium text-sm">Artwork quality insufficient</SelectItem>
+                            <SelectItem value="technical" className="font-medium text-sm">Technical production error</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="flex gap-3 pt-2">
+                        <Button 
+                          variant="outline" 
+                          onClick={() => setShowRejectConfirm(false)}
+                          className="flex-1 h-12 rounded-2xl border-slate-200 text-slate-500 font-bold uppercase text-[10px] tracking-widest"
+                        >
+                          Cancel
+                        </Button>
+                        <Button 
+                          onClick={() => {
+                            handleUpdateStatus('rejected');
+                            setShowRejectConfirm(false);
+                          }}
+                          disabled={!rejectReason}
+                          className="flex-1 h-12 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold uppercase text-[10px] tracking-widest shadow-lg shadow-rose-100"
+                        >
+                          Continue
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {/* Artwork Review Section */}
                 <div className="bg-slate-50 rounded-[2rem] border border-slate-100 p-8 space-y-6">
                   <div className="flex items-center justify-between">
@@ -858,19 +1009,14 @@ export default function Dashboard() {
                     </div>
                   </TableCell>
                   <TableCell className="text-center">
-                    {item.isVIP ? (
-                      <div className="bg-amber-50 text-amber-600 px-2 py-1 rounded-lg text-[10px] font-black tracking-widest inline-flex items-center shadow-sm shadow-amber-100/50 border border-amber-100/50">
+                    {item.isVIP && (
+                      <div className="bg-amber-50 text-amber-600 px-2 h-7 rounded-lg text-[10px] font-black tracking-widest inline-flex items-center shadow-sm shadow-amber-100/50 border border-amber-100/50">
                         <Crown className="w-3.5 h-3.5 mr-1 fill-current" /> VIP
                       </div>
-                    ) : (
-                      <span className="text-[10px] font-bold text-slate-300 tracking-widest">Standard</span>
                     )}
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
-                        <FileText className="w-5 h-5 text-slate-400" />
-                      </div>
                       <span className="font-bold text-xs text-slate-700 capitalize">{item.productName.replace('_', ' ')}</span>
                     </div>
                   </TableCell>
@@ -878,7 +1024,7 @@ export default function Dashboard() {
                     <span className="text-xs text-slate-600">{formatCurrency(item.totalValue)}</span>
                   </TableCell>
                   <TableCell>
-                    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg w-fit font-bold text-[10px] ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-100 text-slate-700 border border-slate-300'}`}>
+                    <div className={`flex items-center gap-2 px-3 h-7 rounded-lg w-fit font-bold text-[10px] ${item.timeInQCMinutes > 120 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-slate-100 text-slate-700 border border-slate-300'}`}>
                       <Clock className="w-3.5 h-3.5 stroke-[2.5px]" />
                       {formatTime(item.timeInQCMinutes)}
                     </div>
