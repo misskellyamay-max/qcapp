@@ -110,4 +110,280 @@ export const mockWorkItems: WorkItem[] = [
     assignee: null,
     notes: []
   },
+  {
+    id: "wi-106",
+    orderNumber: "7768",
+    productName: "business_card",
+    totalValue: 185.00,
+    isVIP: false,
+    timeInQCMinutes: 35,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-107",
+    orderNumber: "7774",
+    productName: "brochure",
+    totalValue: 3200.00,
+    isVIP: true,
+    timeInQCMinutes: 210,
+    status: 'in_progress',
+    assignee: "Sarah Chen",
+    notes: [
+      {
+        id: "n-107-1",
+        text: "Complex tri-fold layout reviewed. Needs text spacing adjustment.",
+        author: "Sarah Chen",
+        timestamp: new Date(Date.now() - 1000 * 60 * 45).toISOString()
+      }
+    ]
+  },
+  {
+    id: "wi-108",
+    orderNumber: "7781",
+    productName: "waterbottle",
+    totalValue: 920.00,
+    isVIP: false,
+    timeInQCMinutes: 72,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-109",
+    orderNumber: "7789",
+    productName: "banner",
+    totalValue: 650.00,
+    isVIP: false,
+    timeInQCMinutes: 145,
+    status: 'on_hold',
+    assignee: "James Wilson",
+    notes: [
+      {
+        id: "n-109-1",
+        text: "Awaiting revised artwork from design team.",
+        author: "James Wilson",
+        timestamp: new Date(Date.now() - 1000 * 60 * 90).toISOString()
+      }
+    ]
+  },
+  {
+    id: "wi-110",
+    orderNumber: "7796",
+    productName: "business_card",
+    totalValue: 95.50,
+    isVIP: false,
+    timeInQCMinutes: 28,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-111",
+    orderNumber: "7803",
+    productName: "brochure",
+    totalValue: 4150.00,
+    isVIP: true,
+    timeInQCMinutes: 275,
+    status: 'pending',
+    assignee: null,
+    notes: [
+      {
+        id: "n-111-1",
+        text: "Premium glossy finish selected. Color separation checked.",
+        author: "Alex Mercer",
+        timestamp: new Date(Date.now() - 1000 * 60 * 150).toISOString()
+      }
+    ]
+  },
+  {
+    id: "wi-112",
+    orderNumber: "7810",
+    productName: "waterbottle",
+    totalValue: 1100.00,
+    isVIP: false,
+    timeInQCMinutes: 55,
+    status: 'in_progress',
+    assignee: "Alex Mercer",
+    notes: []
+  },
+  {
+    id: "wi-113",
+    orderNumber: "7818",
+    productName: "banner",
+    totalValue: 520.00,
+    isVIP: false,
+    timeInQCMinutes: 38,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-114",
+    orderNumber: "7825",
+    productName: "business_card",
+    totalValue: 160.00,
+    isVIP: false,
+    timeInQCMinutes: 68,
+    status: 'pending',
+    assignee: null,
+    notes: [
+      {
+        id: "n-114-1",
+        text: "Edge print quality flagged for review.",
+        author: "Sarah Chen",
+        timestamp: new Date(Date.now() - 1000 * 60 * 60).toISOString()
+      }
+    ]
+  },
+  {
+    id: "wi-115",
+    orderNumber: "7832",
+    productName: "brochure",
+    totalValue: 2800.00,
+    isVIP: false,
+    timeInQCMinutes: 112,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-116",
+    orderNumber: "7839",
+    productName: "waterbottle",
+    totalValue: 780.00,
+    isVIP: false,
+    timeInQCMinutes: 42,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-117",
+    orderNumber: "7846",
+    productName: "banner",
+    totalValue: 580.00,
+    isVIP: true,
+    timeInQCMinutes: 95,
+    status: 'in_progress',
+    assignee: "Sarah Chen",
+    notes: [
+      {
+        id: "n-117-1",
+        text: "VIP expedited order. Prioritizing review.",
+        author: "Sarah Chen",
+        timestamp: new Date(Date.now() - 1000 * 60 * 30).toISOString()
+      }
+    ]
+  },
+  {
+    id: "wi-118",
+    orderNumber: "7853",
+    productName: "business_card",
+    totalValue: 240.00,
+    isVIP: false,
+    timeInQCMinutes: 82,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-119",
+    orderNumber: "7860",
+    productName: "brochure",
+    totalValue: 1950.00,
+    isVIP: false,
+    timeInQCMinutes: 125,
+    status: 'on_hold',
+    assignee: "James Wilson",
+    notes: [
+      {
+        id: "n-119-1",
+        text: "Waiting for brand guidelines clarification from client.",
+        author: "James Wilson",
+        timestamp: new Date(Date.now() - 1000 * 60 * 85).toISOString()
+      }
+    ]
+  },
+  {
+    id: "wi-120",
+    orderNumber: "7867",
+    productName: "waterbottle",
+    totalValue: 650.00,
+    isVIP: false,
+    timeInQCMinutes: 59,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-121",
+    orderNumber: "7874",
+    productName: "banner",
+    totalValue: 420.00,
+    isVIP: false,
+    timeInQCMinutes: 18,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-122",
+    orderNumber: "7881",
+    productName: "business_card",
+    totalValue: 135.00,
+    isVIP: false,
+    timeInQCMinutes: 76,
+    status: 'in_progress',
+    assignee: "Alex Mercer",
+    notes: [
+      {
+        id: "n-122-1",
+        text: "Die-cut alignment verified. Ready for final checks.",
+        author: "Alex Mercer",
+        timestamp: new Date(Date.now() - 1000 * 60 * 20).toISOString()
+      }
+    ]
+  },
+  {
+    id: "wi-123",
+    orderNumber: "7888",
+    productName: "brochure",
+    totalValue: 3600.00,
+    isVIP: true,
+    timeInQCMinutes: 190,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-124",
+    orderNumber: "7895",
+    productName: "waterbottle",
+    totalValue: 810.00,
+    isVIP: false,
+    timeInQCMinutes: 33,
+    status: 'pending',
+    assignee: null,
+    notes: []
+  },
+  {
+    id: "wi-125",
+    orderNumber: "7902",
+    productName: "banner",
+    totalValue: 750.00,
+    isVIP: false,
+    timeInQCMinutes: 155,
+    status: 'pending',
+    assignee: null,
+    notes: [
+      {
+        id: "n-125-1",
+        text: "Large format vinyl print quality check in progress.",
+        author: "James Wilson",
+        timestamp: new Date(Date.now() - 1000 * 60 * 100).toISOString()
+      }
+    ]
+  },
 ];
