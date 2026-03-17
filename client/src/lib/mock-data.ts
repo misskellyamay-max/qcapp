@@ -22,7 +22,7 @@ export interface WorkItem {
 
 // Generate additional orders here if needed. Change the number to create 100, 500, 1000+ orders.
 // Example: generateMockOrders(500) will add 500 random orders to your queue.
-const generatedOrders = generateMockOrders(0);
+const generatedOrders = generateMockOrders(99);
 
 export const mockWorkItems: WorkItem[] = [
   ...generatedOrders,
