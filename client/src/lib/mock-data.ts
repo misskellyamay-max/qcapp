@@ -20,7 +20,12 @@ export interface WorkItem {
   notes: Note[];
 }
 
+// Generate additional orders here if needed. Change the number to create 100, 500, 1000+ orders.
+// Example: generateMockOrders(500) will add 500 random orders to your queue.
+const generatedOrders = generateMockOrders(0);
+
 export const mockWorkItems: WorkItem[] = [
+  ...generatedOrders,
   {
     id: "wi-101",
     orderNumber: "7732",
@@ -387,3 +392,79 @@ export const mockWorkItems: WorkItem[] = [
     ]
   },
 ];
+
+// Generator function to create N random mock orders
+export function generateMockOrders(count: number): WorkItem[] {
+  const products: ProductType[] = ['brochure', 'waterbottle', 'business_card', 'banner'];
+  const statuses: QCStatus[] = ['pending', 'in_progress', 'on_hold'];
+  const assignees = ['Alex Mercer', 'Sarah Chen', 'James Wilson', null];
+  const authors = ['Alex Mercer', 'Sarah Chen', 'James Wilson'];
+
+  const sampleNotes = [
+    'Initial review completed.',
+    'Waiting for client feedback.',
+    'Artwork quality flagged.',
+    'Pre-flight check passed.',
+    'Color profile verified.',
+    'Layout needs adjustment.',
+    'High-res assets confirmed.',
+    'Ready for production.',
+    'Pending approval.',
+  ];
+
+  const orders: WorkItem[] = [];
+  let idCounter = 126;
+  let orderNumberCounter = 7909;
+
+  for (let i = 0; i < count; i++) {
+    const hasNotes = Math.random() > 0.6; // 40% chance of having notes
+    const noteCount = hasNotes ? Math.floor(Math.random() * 2) + 1 : 0;
+    const notes: Note[] = [];
+
+    for (let j = 0; j < noteCount; j++) {
+      notes.push({
+        id: `n-${idCounter}-${j + 1}`,
+        text: sampleNotes[Math.floor(Math.random() * sampleNotes.length)],
+        author: authors[Math.floor(Math.random() * authors.length)],
+        timestamp: new Date(Date.now() - 1000 * 60 * (Math.random() * 200)).toISOString()
+      });
+    }
+
+    const isVIP = Math.random() > 0.85; // 15% chance of VIP
+    const product = products[Math.floor(Math.random() * products.length)];
+
+    // Price ranges based on product type
+    let basePrice = 0;
+    switch (product) {
+      case 'brochure':
+        basePrice = Math.random() * 4000 + 1500;
+        break;
+      case 'waterbottle':
+        basePrice = Math.random() * 500 + 600;
+        break;
+      case 'business_card':
+        basePrice = Math.random() * 150 + 80;
+        break;
+      case 'banner':
+        basePrice = Math.random() * 500 + 300;
+        break;
+    }
+
+    orders.push({
+      id: `wi-${idCounter}`,
+      orderNumber: orderNumberCounter.toString(),
+      productName: product,
+      totalValue: Math.round(basePrice * 100) / 100,
+      isVIP,
+      timeInQCMinutes: Math.floor(Math.random() * 300) + 10,
+      status: statuses[Math.floor(Math.random() * statuses.length)],
+      assignee: assignees[Math.floor(Math.random() * assignees.length)],
+      notes
+    });
+
+    idCounter++;
+    orderNumberCounter++;
+  }
+
+  return orders;
+}
