@@ -59,7 +59,7 @@ import illustratorMockup from "@/assets/images/illustrator-mockup.png";
 const currentUser = "Current User"; // Mock logged in user
 
 type SortConfig = {
-  key: keyof WorkItem | 'timeInQCMinutes';
+  key: keyof WorkItem | 'timeInQCMinutes' | 'statusPriority';
   direction: 'asc' | 'desc' | null;
 };
 
@@ -82,6 +82,7 @@ export default function Dashboard() {
   // Filters
   const [productFilter, setProductFilter] = useState<string>("all");
   const [assigneeFilter, setAssigneeFilter] = useState<string>("all");
+  const [statusFilter, setStatusFilter] = useState<string>("new");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [searchError, setSearchError] = useState<boolean>(false);
 
@@ -106,10 +107,20 @@ export default function Dashboard() {
         (assigneeFilter === "unassigned" ? !item.assignee : item.assignee === assigneeFilter);
       
       const orderRef = formatOrderNumber(item.orderNumber).toLowerCase();
+      const matchStatus = statusFilter === "all" || item.status === statusFilter;
       const matchSearch = !searchApplied || orderRef === searchApplied.toLowerCase() || item.orderNumber === searchApplied;
       
-      return matchProduct && matchAssignee && matchSearch;
+      return matchProduct && matchAssignee && matchStatus && matchSearch;
     });
+
+    if (!sortConfig.direction) {
+      result.sort((a, b) => {
+        if (a.orderNumber < b.orderNumber) return -1;
+        if (a.orderNumber > b.orderNumber) return 1;
+        return 0;
+      });
+      return result;
+    }
 
     if (sortConfig.direction) {
       result.sort((a, b) => {
@@ -131,7 +142,7 @@ export default function Dashboard() {
     }
 
     return result;
-  }, [items, productFilter, assigneeFilter, searchApplied, sortConfig]);
+  }, [items, productFilter, assigneeFilter, statusFilter, searchApplied, sortConfig]);
 
   const handleSort = (key: SortConfig['key']) => {
     setSortConfig(prev => ({
@@ -175,6 +186,7 @@ export default function Dashboard() {
   const resetFilters = () => {
     setProductFilter("all");
     setAssigneeFilter("all");
+    setStatusFilter("new");
     setSearchQuery("");
     setSearchApplied("");
     setSearchError(false);
@@ -881,7 +893,7 @@ export default function Dashboard() {
                   setSearchQuery(e.target.value);
                   if (searchError) setSearchError(false);
                 }}
-                className={`w-full pl-12 pr-4 h-12 bg-white rounded-2xl border ${searchError ? 'border-rose-200 focus:ring-rose-100' : 'border-slate-200 focus:ring-indigo-100'} focus:outline-none focus:ring-4 transition-all font-bold text-slate-700 placeholder:text-slate-300 placeholder:font-medium`}
+                className={`w-full pl-12 pr-4 h-14 bg-white rounded-3xl border shadow-sm ${searchError ? 'border-rose-200 focus:ring-rose-100' : 'border-slate-200 focus:ring-emerald-100'} focus:outline-none focus:ring-4 transition-all font-bold text-slate-700 placeholder:text-slate-300 placeholder:font-medium`}
               />
               {searchError && (
                 <div className="absolute -bottom-6 left-4 flex items-center gap-1.5 text-rose-500 text-[10px] font-black uppercase tracking-widest animate-in fade-in slide-in-from-top-1 duration-300">
@@ -890,11 +902,26 @@ export default function Dashboard() {
               )}
             </form>
             
-            <div className="flex flex-wrap items-center gap-4 p-1 bg-white rounded-2xl border border-slate-200 shadow-sm flex-[2]">
-              <div className="flex items-center gap-3 px-6 border-r border-slate-100 h-12">
+            <div className="flex flex-wrap items-center gap-4 p-1 bg-white rounded-3xl border border-slate-200 shadow-sm flex-[2]">
+              <div className="flex items-center gap-3 px-6 border-r border-slate-100 h-14">
                 <span className="text-xs font-black tracking-[0.2em] text-slate-400">Filters</span>
               </div>
               <div className="flex-1 flex items-center gap-4">
+                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <SelectTrigger className="flex-1 border-none bg-transparent shadow-none focus:ring-0 font-bold text-slate-700 h-12">
+                    <SelectValue placeholder="New" />
+                  </SelectTrigger>
+                  <SelectContent className="rounded-xl border-slate-200">
+                    <SelectItem value="new" className="font-medium">New</SelectItem>
+                    <SelectItem value="in_progress" className="font-medium">In progress</SelectItem>
+                    <SelectItem value="on_hold" className="font-medium">On hold</SelectItem>
+                    <SelectItem value="complete" className="font-medium">Complete</SelectItem>
+                    <SelectItem value="all" className="font-medium">All statuses</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <div className="w-px h-8 bg-slate-100" />
+
                 <Select value={productFilter} onValueChange={setProductFilter}>
                   <SelectTrigger className="flex-1 border-none bg-transparent shadow-none focus:ring-0 font-bold text-slate-700 h-12">
                     <SelectValue placeholder="All Products" />
@@ -924,7 +951,7 @@ export default function Dashboard() {
                 </Select>
               </div>
 
-              {(productFilter !== "all" || assigneeFilter !== "all" || searchApplied) && (
+              {(productFilter !== "all" || assigneeFilter !== "all" || statusFilter !== "new" || searchApplied) && (
                 <Button 
                   variant="ghost" 
                   size="sm" 

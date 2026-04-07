@@ -1,4 +1,4 @@
-export type QCStatus = 'pending' | 'in_progress' | 'approved' | 'rejected' | 'on_hold';
+export type QCStatus = 'new' | 'in_progress' | 'complete' | 'on_hold';
 export type ProductType = 'brochure' | 'waterbottle' | 'business_card' | 'banner';
 
 export interface Note {
@@ -22,7 +22,10 @@ export interface WorkItem {
 
 // Generate additional orders here if needed. Change the number to create 100, 500, 1000+ orders.
 // Example: generateMockOrders(500) will add 500 random orders to your queue.
-const generatedOrders = generateMockOrders(99);
+const generatedOrders = generateMockOrders(99).map(item => ({
+  ...item,
+  status: item.status === 'pending' ? 'new' : item.status === 'approved' || item.status === 'rejected' ? 'complete' : item.status
+}));
 
 export const mockWorkItems: WorkItem[] = [
   ...generatedOrders,
