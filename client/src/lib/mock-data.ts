@@ -119,6 +119,11 @@ const legacyOrders: WorkItem[] = [
   }
 ];
 
+export const seededProductionOrders: WorkItem[] = [
+  ...legacyOrders,
+  ...generatedOrders,
+];
+
 export const mockWorkItems: WorkItem[] = [
   ...legacyOrders,
   ...generatedOrders,
